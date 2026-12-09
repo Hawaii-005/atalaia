@@ -613,6 +613,7 @@ const ja = {
   'inicio.pronta': '準備完了',
   'inicio.prontaResina': '印刷準備完了',
   'inicio.falta': '残り {t}',
+  'barra.abrir': '{nome}を開く、印刷 {progresso}',
   'inicio.semLigacao': '未接続',
   'inicio.camara': 'カメラ',
   'inicio.aoVivo': 'ライブ',

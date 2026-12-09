@@ -609,6 +609,7 @@ const pl = {
   'inicio.pronta': 'Gotowa',
   'inicio.prontaResina': 'Gotowa do drukowania',
   'inicio.falta': 'Pozostało: {t}',
+  'barra.abrir': 'Otwórz {nome}, drukowanie {progresso}',
   'inicio.semLigacao': 'Rozłączono',
   'inicio.camara': 'Kamera',
   'inicio.aoVivo': 'NA ŻYWO',

@@ -248,7 +248,11 @@ export const CartaoTemperaturas = ({
         </TouchableOpacity>
       </View>
 
-      {motivo ? <Text style={estilos.motivo}>{motivo}</Text> : null}
+      {motivo ? (
+        <Text style={[estilos.motivo, { color: hexDe(p.tintaSoft) }]}>
+          {motivo}
+        </Text>
+      ) : null}
     </View>
   );
 };
@@ -320,7 +324,7 @@ const estilos = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  motivo: { fontSize: 11, color: '#8a8a8a' },
+  motivo: { fontSize: 11 },
 });
 
 /** Normaliza um alvo antes de enviar (usado nos testes e no ecrã). */

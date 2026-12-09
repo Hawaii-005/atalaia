@@ -624,6 +624,7 @@ const nl = {
   'inicio.pronta': 'Gereed',
   'inicio.prontaResina': 'Klaar om te printen',
   'inicio.falta': '{t} resterend',
+  'barra.abrir': '{nome} openen, print op {progresso}',
   'inicio.semLigacao': 'Geen verbinding',
   'inicio.camara': 'Camera',
   'inicio.aoVivo': 'LIVE',

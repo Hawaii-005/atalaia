@@ -44,3 +44,19 @@
 
 - Novo job `android-compile` em `.github/workflows/ci.yml`: Node 20 + Java 17 (Temurin), cache npm/Gradle, `./gradlew :app:compileReleaseKotlin` — compila o Kotlin/Java da app (incl. `HttpLocalModule.kt`) sem APK nem chave de release.
 - Objectivo: erros de compilação nativa passam a aparecer nos PRs; continua sem teste em hardware real.
+
+## 2026-12-09 — Oficina Clara (feat-006)
+
+- Conceito B escolhido pelo Bruno após wireframes das 37 telas: nova paleta
+  `oficina` (porcelana #F7F3EC, teal #0F766E, laranja de calor #C2410C)
+  como tema predefinido; temas escuros mantidos como opção. Quem já tinha
+  um tema guardado mantém-no; só instalações sem escolha arrancam no claro.
+- Formas mais macias (cartões r24), sombra quente suave, pílula na aba
+  activa, alvos de toque principais ≥48dp, numerais tabulares.
+- Barra persistente da impressão activa sobre as 3 abas (progresso, tempo
+  restante, temperaturas; toque abre a aba Impressora na máquina certa).
+- Corrigidas superfícies escuras fixas que partiam no claro (cabeçalho de
+  Definições, visor de coordenadas, texto sobre a imagem do Início, notas
+  cinzentas dos controlos). Câmara e consola continuam escuras por desenho.
+- Verificação: 63 suites, 728 testes passaram (2 skipped); tsc limpo;
+  ESLint 0 erros nos ficheiros alterados. Falta validação visual em aparelho.

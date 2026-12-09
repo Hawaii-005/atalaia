@@ -22,7 +22,7 @@ import {
   PrintRecord,
 } from '../utils/printHistory';
 import { useJanela } from '../theme/layout';
-import { fonteNumeros } from '../theme/tokensV6';
+import { fonteNumeros, raio, sombraCartao, temas } from '../theme/tokensV6';
 import { formatTicksToReadableTime } from '~/utils/FormatUtils';
 import { CartaoFila } from '../components/CartaoFila';
 import { urlMiniatura } from '../utils/miniatura';
@@ -110,9 +110,10 @@ export const InicioScreen = ({ navigation }: any) => {
 
   const cartao = {
     backgroundColor: hexDe(paleta.cartao),
-    borderRadius: 14,
+    borderRadius: raio.cartao,
     borderWidth: 1,
     borderColor: hexDe(paleta.linha),
+    ...sombraCartao(temas[tema.id]),
   } as const;
 
   const acao = useCallback(
@@ -179,8 +180,8 @@ export const InicioScreen = ({ navigation }: any) => {
             style={{
               marginTop: 14,
               paddingHorizontal: 18,
-              height: 42,
-              borderRadius: 12,
+              height: 48,
+              borderRadius: raio.botao,
               backgroundColor: hexDe(paleta.acento),
               alignItems: 'center',
               justifyContent: 'center',
@@ -342,9 +343,9 @@ export const InicioScreen = ({ navigation }: any) => {
             onPress={() => navigation.navigate('AddEditPrinter')}
             accessibilityLabel={t('home.adicionarImpressora')}
             style={{
-              width: 38,
-              height: 38,
-              borderRadius: 10,
+              width: 48,
+              height: 48,
+              borderRadius: raio.interno,
               borderWidth: 1,
               borderColor: hexDe(paleta.linha),
               backgroundColor: hexDe(paleta.cartao),
@@ -402,7 +403,7 @@ export const InicioScreen = ({ navigation }: any) => {
                         width: 6,
                         height: 6,
                         borderRadius: 3,
-                        backgroundColor: activa ? '#0A0D18' : cor,
+                        backgroundColor: activa ? '#FFFFFF' : cor,
                       }}
                     />
                     <Text
@@ -410,7 +411,7 @@ export const InicioScreen = ({ navigation }: any) => {
                       style={{
                         fontSize: 11,
                         fontWeight: '700',
-                        color: activa ? '#0A0D18' : hexDe(paleta.tintaSoft),
+                        color: activa ? '#FFFFFF' : hexDe(paleta.tintaSoft),
                       }}
                     >
                       {pr.printerName}
@@ -424,7 +425,7 @@ export const InicioScreen = ({ navigation }: any) => {
           {/* herói da máquina escolhida */}
           <View
             style={{
-              borderRadius: 20,
+              borderRadius: raio.cartao,
               overflow: 'hidden',
               borderWidth: 1,
               borderColor: hexDe(paleta.linha),
@@ -555,7 +556,9 @@ export const InicioScreen = ({ navigation }: any) => {
                   style={{
                     fontSize: 18,
                     fontWeight: '700',
-                    color: hexDe(paleta.tinta),
+                    // Sobre a superfície escura da câmara/miniatura: claro
+                    // em todos os temas, incluindo o claro predefinido.
+                    color: '#F7F3EC',
                   }}
                 >
                   {aCorrer
@@ -565,7 +568,7 @@ export const InicioScreen = ({ navigation }: any) => {
                 <Text
                   style={{
                     fontSize: 11,
-                    color: hexDe(paleta.tintaSoft),
+                    color: 'rgba(247,243,236,0.82)',
                     marginTop: 2,
                   }}
                 >
@@ -604,10 +607,11 @@ export const InicioScreen = ({ navigation }: any) => {
                     >
                       <Text
                         style={{
-                          fontSize: 14,
+                          fontSize: 20,
                           fontWeight: '800',
-                          color: hexDe(paleta.tinta),
+                          color: '#F7F3EC',
                           fontFamily: fonteNumeros,
+                          fontVariant: ['tabular-nums'],
                           letterSpacing: 0.5,
                         }}
                       >
@@ -615,10 +619,11 @@ export const InicioScreen = ({ navigation }: any) => {
                       </Text>
                       <Text
                         style={{
-                          fontSize: 10,
+                          fontSize: 11,
                           fontWeight: '700',
-                          color: hexDe(paleta.tintaSoft),
+                          color: 'rgba(247,243,236,0.82)',
                           fontFamily: fonteNumeros,
+                          fontVariant: ['tabular-nums'],
                           letterSpacing: 0.5,
                         }}
                       >
@@ -673,10 +678,11 @@ export const InicioScreen = ({ navigation }: any) => {
                 </View>
                 <Text
                   style={{
-                    fontSize: 14,
+                    fontSize: 17,
                     fontWeight: '700',
                     color: hexDe(paleta.tinta),
                     fontFamily: fonteNumeros,
+                    fontVariant: ['tabular-nums'],
                   }}
                 >
                   {ligadaEscolhida
@@ -732,10 +738,11 @@ export const InicioScreen = ({ navigation }: any) => {
                 </View>
                 <Text
                   style={{
-                    fontSize: 14,
+                    fontSize: 17,
                     fontWeight: '700',
                     color: hexDe(paleta.tinta),
                     fontFamily: fonteNumeros,
+                    fontVariant: ['tabular-nums'],
                   }}
                 >
                   {ligadaEscolhida
@@ -791,10 +798,11 @@ export const InicioScreen = ({ navigation }: any) => {
                 </View>
                 <Text
                   style={{
-                    fontSize: 14,
+                    fontSize: 17,
                     fontWeight: '700',
                     color: hexDe(paleta.tinta),
                     fontFamily: fonteNumeros,
+                    fontVariant: ['tabular-nums'],
                   }}
                 >
                   {ligadaEscolhida && (escolhida.status?.TempOfBox ?? 0) > 0

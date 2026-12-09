@@ -625,6 +625,7 @@ const de = {
   'inicio.pronta': 'Bereit',
   'inicio.prontaResina': 'Druckbereit',
   'inicio.falta': 'Noch {t}',
+  'barra.abrir': '{nome} öffnen, Druck bei {progresso}',
   'inicio.semLigacao': 'Getrennt',
   'inicio.camara': 'Kamera',
   'inicio.aoVivo': 'LIVE',

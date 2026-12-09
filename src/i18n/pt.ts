@@ -728,6 +728,7 @@ export default {
   'inicio.pronta': 'Pronta',
   'inicio.prontaResina': 'Pronta para imprimir',
   'inicio.falta': 'falta {t}',
+  'barra.abrir': 'Abrir {nome}, a imprimir a {progresso}',
   'inicio.semLigacao': 'Sem ligação',
   'inicio.camara': 'Câmara',
   'inicio.aoVivo': 'AO VIVO',
