@@ -369,7 +369,7 @@ export const InicioScreen = ({ navigation }: any) => {
               overflow: 'hidden',
               borderWidth: 1,
               borderColor: hexDe(paleta.linha),
-              backgroundColor: '#0A0F18',
+              backgroundColor: hexDe(paleta.ilha),
             }}
           >
             <View
@@ -392,7 +392,9 @@ export const InicioScreen = ({ navigation }: any) => {
                   height: '100%',
                 }}
               >
-                <View style={{ flex: 1, backgroundColor: '#0A0F18' }} />
+                <View
+                  style={{ flex: 1, backgroundColor: hexDe(paleta.ilha) }}
+                />
               </View>
               {imagem && !falhaImagem && (
                 <Image

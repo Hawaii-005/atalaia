@@ -87,3 +87,26 @@
 - Verificação: 64 suites, 755 testes passaram (2 skipped), incl.
   `tests/estruturaNavegacao.test.ts`; tsc limpo; ESLint 0 erros nos
   ficheiros alterados. Sem validação visual em aparelho.
+
+## 2026-12-09 — Precisão Laranja, fase 2: pele (feat-008)
+
+- Bruno aprovou avançar já para a fase 2 sobre a estrutura da fase 1
+  (branch `feat/precisao-laranja-fase2`).
+- Pele Apple × Prusa: superfícies claras agrupadas (#F2F2F7, cartões
+  brancos inset, separadores hairline) + ilhas escuras de telemetria
+  (#111114) para temperaturas/progresso/consola/câmara; laranja técnico
+  próprio (#F26B1D gráfico, #B84A06 como texto para AA; #FF8A3D sobre
+  ilhas). Vermelho continua só para perigo/parar.
+- **Precisão Laranja é o novo predefinido**; **Precisão Noite** é a
+  variante escura (superfícies escurecem, ilhas e laranja ficam).
+  Oficina Clara e os restantes temas continuam seleccionáveis; quem já
+  tinha tema guardado mantém-no.
+- Material translúcido na barra de navegação, rail e mini-player
+  (fallback sem blur nativo); mini-player expande com fade de 280 ms,
+  anulado com movimento reduzido do sistema.
+- Cores fixas da consola/herói/miniaturas passaram aos tokens de ilha.
+- Verificação: 64 suites, 783 testes passaram (2 skipped), incl.
+  contraste AA das duas paletas e das ilhas; tsc limpo; ESLint 0 erros
+  nos ficheiros alterados. Falta validação visual em aparelho (material
+  translúcido sobre conteúdo, ilhas em ecrãs densos, selector com
+  9 temas).

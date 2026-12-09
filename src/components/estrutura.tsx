@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../contexts/ThemeContext';
 import { hexDe } from '../theme/temas';
@@ -38,10 +38,10 @@ export const TituloGrande = ({
         <Text
           accessibilityRole="header"
           style={{
-            fontSize: 34,
-            lineHeight: 40,
-            fontWeight: '800',
-            letterSpacing: -0.5,
+            fontSize: texto.tituloGrande.fontSize,
+            lineHeight: texto.tituloGrande.lineHeight,
+            fontWeight: texto.tituloGrande.fontWeight,
+            letterSpacing: texto.tituloGrande.letterSpacing,
             color: hexDe(paleta.tinta),
           }}
         >
@@ -104,7 +104,7 @@ export const ListaAgrupada = ({
       <View
         style={{
           borderRadius: raio.cartao,
-          borderWidth: 1,
+          borderWidth: StyleSheet.hairlineWidth,
           borderColor: hexDe(paleta.linha),
           backgroundColor: hexDe(paleta.cartao),
           overflow: 'hidden',
@@ -129,7 +129,7 @@ export const ListaAgrupada = ({
               gap: espaco.md,
               paddingHorizontal: espaco.lg,
               paddingVertical: espaco.md,
-              borderTopWidth: indice === 0 ? 0 : 1,
+              borderTopWidth: indice === 0 ? 0 : StyleSheet.hairlineWidth,
               borderTopColor: hexDe(paleta.linha),
             }}
           >
@@ -200,8 +200,8 @@ export const ListaAgrupada = ({
 
 /**
  * Ilha escura de telemetria: o contentor técnico (Prusa) dentro das
- * superfícies claras (Apple). Na fase 1 usa a superfície mais escura dos
- * tokens actuais; a fase 2 afina a pele.
+ * superfícies claras (Apple). Pele da fase 2: fundo quase-preto próprio,
+ * contorno hairline da ilha e texto claro garantido em qualquer tema.
  */
 export const IlhaTelemetria = ({
   children,
@@ -216,7 +216,9 @@ export const IlhaTelemetria = ({
     <View
       style={{
         borderRadius: raio.cartao,
-        backgroundColor: hexDe(paleta.superficieEscura),
+        borderWidth: StyleSheet.hairlineWidth,
+        borderColor: hexDe(paleta.ilhaLinha),
+        backgroundColor: hexDe(paleta.ilha),
         padding: espaco.lg,
         ...style,
       }}
@@ -313,7 +315,7 @@ export function Segmentado<T extends string>({
         padding: 3,
         borderRadius: raio.chip,
         backgroundColor: hexDe(paleta.cartao),
-        borderWidth: 1,
+        borderWidth: StyleSheet.hairlineWidth,
         borderColor: hexDe(paleta.linha),
         gap: 3,
       }}
@@ -345,7 +347,11 @@ export function Segmentado<T extends string>({
               <Ionicons
                 name={segmento.icone}
                 size={16}
-                color={seleccionado ? '#fff' : hexDe(paleta.tintaSoft)}
+                color={
+                  seleccionado
+                    ? temas[tema.id].textoSobrePrimaria
+                    : hexDe(paleta.tintaSoft)
+                }
               />
             ) : null}
             <Text
@@ -353,7 +359,9 @@ export function Segmentado<T extends string>({
               style={{
                 fontSize: 13,
                 fontWeight: seleccionado ? '700' : '600',
-                color: seleccionado ? '#fff' : hexDe(paleta.tintaSoft),
+                color: seleccionado
+                  ? temas[tema.id].textoSobrePrimaria
+                  : hexDe(paleta.tintaSoft),
               }}
             >
               {segmento.rotulo}

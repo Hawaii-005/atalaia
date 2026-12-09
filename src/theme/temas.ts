@@ -40,6 +40,15 @@ export type Paleta = {
   perigoSuave: string;
   /** superfície escura técnica (ilhas de telemetria, câmara) */
   superficieEscura: string;
+  ilha: string;
+  ilhaAlt: string;
+  ilhaTexto: string;
+  ilhaTextoSoft: string;
+  ilhaLinha: string;
+  /** laranja técnico vivo para gráficos/anéis (não texto pequeno) */
+  acentoGrafico: string;
+  /** material translúcido da barra/mini-player (rgba, sem blur nativo) */
+  barraMaterial: string;
 };
 
 export type Tema = {
@@ -76,7 +85,7 @@ const traduzir = (p: PaletaV6): Paleta => ({
   acento: triplo(p.primaria),
   acentoForte: triplo(p.primaria),
   acentoSuave: triplo(p.pilulaNav),
-  acentoTexto: triplo(p.primaria),
+  acentoTexto: triplo(p.primariaTexto),
   tintaFixa: TINTA_FIXA,
   ok: triplo(p.sucesso),
   okSuave: triplo(p.sucessoFundo),
@@ -84,11 +93,22 @@ const traduzir = (p: PaletaV6): Paleta => ({
   avisoSuave: triplo(p.avisoFundo),
   perigo: triplo(p.perigo),
   perigoSuave: triplo(p.perigoFundo),
-  superficieEscura: triplo(p.cameraBase),
+  superficieEscura: triplo(p.ilha),
+  ilha: triplo(p.ilha),
+  ilhaAlt: triplo(p.ilhaAlt),
+  ilhaTexto: triplo(p.ilhaTexto),
+  ilhaTextoSoft: triplo(p.ilhaTextoSecundario),
+  ilhaLinha: triplo(p.ilhaContorno),
+  acentoGrafico: triplo(p.acentoGrafico),
+  barraMaterial: p.barraMaterial,
 });
 
 const DESCRICOES: Record<TemaId, string> = {
-  oficina: 'Porcelana quente, teal e laranja. O predefinido.',
+  precisao:
+    'Superfícies claras e ilhas escuras de telemetria, laranja técnico. O predefinido.',
+  precisaoNoite:
+    'A Precisão Laranja à noite: superfícies escuras, ilhas iguais.',
+  oficina: 'Porcelana quente, teal e laranja.',
   ametista: 'Azul-noite com roxo. Escuro, para a noite.',
   esmeralda: 'Verde profundo, para quem prefere calma.',
   cobre: 'Laranja quente sobre castanho-escuro.',
@@ -105,12 +125,14 @@ const construir = (id: TemaId): Tema => {
     descricao: DESCRICOES[id],
     escuro: paleta.modo === 'escuro',
     // fundo + acção + calor: é o trio que distingue cada tema no selector
-    amostra: [paleta.fundo, paleta.primaria, paleta.bico],
+    amostra: [paleta.fundo, paleta.acentoGrafico, paleta.ilha],
     paleta: traduzir(paleta),
   };
 };
 
 export const TEMAS: Record<TemaId, Tema> = {
+  precisao: construir('precisao'),
+  precisaoNoite: construir('precisaoNoite'),
   oficina: construir('oficina'),
   ametista: construir('ametista'),
   esmeralda: construir('esmeralda'),
@@ -121,6 +143,8 @@ export const TEMAS: Record<TemaId, Tema> = {
 };
 
 export const ORDEM_TEMAS: TemaId[] = [
+  'precisao',
+  'precisaoNoite',
   'oficina',
   'ametista',
   'esmeralda',
@@ -156,5 +180,8 @@ export function variaveis(tema: Tema): Record<string, string> {
     '--ok': p.ok,
     '--aviso': p.aviso,
     '--perigo': p.perigo,
+    '--ilha': p.ilha,
+    '--ilha-texto': p.ilhaTexto,
+    '--acento-grafico': p.acentoGrafico,
   };
 }

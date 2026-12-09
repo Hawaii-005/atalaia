@@ -137,11 +137,11 @@ export const ConsolaModal: React.FC<{
   const corTexto = (tipo: LogItem['type']) => {
     switch (tipo) {
       case 'command':
-        return '#38bdf8'; // azul ciano
+        return hexDe(p.acentoGrafico); // azul ciano
       case 'error':
-        return '#f87171'; // vermelho suave
+        return hexDe(p.perigo); // vermelho suave
       default:
-        return '#cbd5e1'; // cinzento claro
+        return hexDe(p.ilhaTexto); // cinzento claro
     }
   };
 
@@ -155,7 +155,7 @@ export const ConsolaModal: React.FC<{
       <SafeAreaView
         style={{
           flex: 1,
-          backgroundColor: '#0f172a',
+          backgroundColor: hexDe(p.ilha),
         }}
       >
         {/* Cabeçalho */}
@@ -167,7 +167,7 @@ export const ConsolaModal: React.FC<{
             paddingHorizontal: 16,
             paddingVertical: 12,
             borderBottomWidth: 1,
-            borderBottomColor: '#1e293b',
+            borderBottomColor: hexDe(p.ilhaAlt),
           }}
         >
           <View>
@@ -176,12 +176,22 @@ export const ConsolaModal: React.FC<{
             >
               <Ionicons name="terminal-outline" size={18} color="#38bdf8" />
               <Text
-                style={{ fontSize: 16, fontWeight: '700', color: '#f8fafc' }}
+                style={{
+                  fontSize: 16,
+                  fontWeight: '700',
+                  color: hexDe(p.ilhaTexto),
+                }}
               >
                 Consola G-Code
               </Text>
             </View>
-            <Text style={{ fontSize: 11, color: '#94a3b8', marginTop: 2 }}>
+            <Text
+              style={{
+                fontSize: 11,
+                color: hexDe(p.ilhaTextoSoft),
+                marginTop: 2,
+              }}
+            >
               {printer?.printerName ?? 'Impressora'} · {ip ?? 'sem IP'}
             </Text>
           </View>
@@ -191,7 +201,7 @@ export const ConsolaModal: React.FC<{
             style={{
               padding: 6,
               borderRadius: 8,
-              backgroundColor: '#1e293b',
+              backgroundColor: hexDe(p.ilhaAlt),
             }}
           >
             <Ionicons name="close" size={20} color="#f8fafc" />
@@ -204,7 +214,7 @@ export const ConsolaModal: React.FC<{
             paddingVertical: 8,
             paddingHorizontal: 12,
             borderBottomWidth: 1,
-            borderBottomColor: '#1e293b',
+            borderBottomColor: hexDe(p.ilhaAlt),
           }}
         >
           <FlatList
@@ -220,17 +230,20 @@ export const ConsolaModal: React.FC<{
                   paddingHorizontal: 10,
                   paddingVertical: 6,
                   borderRadius: 14,
-                  backgroundColor: '#1e293b',
+                  backgroundColor: hexDe(p.ilhaAlt),
                   marginRight: 6,
                   borderWidth: 1,
-                  borderColor: '#334155',
+                  borderColor: hexDe(p.ilhaLinha),
                 }}
               >
                 <Text
                   style={{
                     fontSize: 11,
                     fontWeight: '600',
-                    color: item.cmd === 'M112' ? '#f87171' : '#38bdf8',
+                    color:
+                      item.cmd === 'M112'
+                        ? hexDe(p.perigo)
+                        : hexDe(p.acentoGrafico),
                   }}
                 >
                   {item.label}
@@ -266,7 +279,7 @@ export const ConsolaModal: React.FC<{
                   style={{
                     fontSize: 11,
                     fontFamily: Platform.OS === 'ios' ? 'Courier' : 'monospace',
-                    color: '#64748b',
+                    color: hexDe(p.ilhaTextoSoft),
                     width: 48,
                   }}
                 >
@@ -297,7 +310,7 @@ export const ConsolaModal: React.FC<{
                   paddingVertical: 40,
                 }}
               >
-                <Text style={{ fontSize: 13, color: '#64748b' }}>
+                <Text style={{ fontSize: 13, color: hexDe(p.ilhaTextoSoft) }}>
                   {isMoonraker
                     ? 'A aguardar comandos...'
                     : 'A consola interativa requer firmware Moonraker/Klipper.'}
@@ -313,9 +326,9 @@ export const ConsolaModal: React.FC<{
               alignItems: 'center',
               gap: 8,
               padding: 10,
-              backgroundColor: '#1e293b',
+              backgroundColor: hexDe(p.ilhaAlt),
               borderTopWidth: 1,
-              borderTopColor: '#334155',
+              borderTopColor: hexDe(p.ilhaLinha),
             }}
           >
             <TextInput
@@ -331,13 +344,13 @@ export const ConsolaModal: React.FC<{
                 flex: 1,
                 height: 42,
                 borderRadius: 10,
-                backgroundColor: '#0f172a',
+                backgroundColor: hexDe(p.ilha),
                 paddingHorizontal: 12,
                 fontSize: 14,
                 fontFamily: Platform.OS === 'ios' ? 'Courier' : 'monospace',
-                color: '#f8fafc',
+                color: hexDe(p.ilhaTexto),
                 borderWidth: 1,
-                borderColor: '#334155',
+                borderColor: hexDe(p.ilhaLinha),
               }}
             />
             <TouchableOpacity
