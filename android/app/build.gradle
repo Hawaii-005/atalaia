@@ -247,3 +247,12 @@ tasks.configureEach { t ->
         t.dependsOn(gerarBuildInfo)
     }
 }
+
+// Com os sabores lite/completa não existe a tarefa genérica
+// compileReleaseKotlin (só compileLiteReleaseKotlin e
+// compileCompletaReleaseKotlin). Este alias dá à CI um nome estável para
+// compilar o Kotlin da app — edição lite, que partilha todo o código
+// principal — sem montar APK nem precisar da chave de assinatura.
+tasks.register("compileReleaseKotlin") {
+    dependsOn("compileLiteReleaseKotlin")
+}

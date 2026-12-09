@@ -46,7 +46,7 @@
         "feat-001"
       ],
       "status": "passing",
-      "evidence": "61 suites, 729 testes passaram, 2 skipped; tsc --noEmit limpo; ESLint 0 erros nos ficheiros alterados. Kotlin não compilado (sem SDK local) nem testado em hardware."
+      "evidence": "61 suites, 729 testes passaram, 2 skipped; tsc --noEmit limpo; ESLint 0 erros nos ficheiros alterados. Kotlin não compilado (sem SDK local) nem testado em hardware. CI ganhou job android-compile (:app:compileReleaseKotlin) para compilar o Kotlin nos PRs."
     }
   ]
 }
