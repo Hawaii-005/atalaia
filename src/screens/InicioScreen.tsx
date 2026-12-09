@@ -12,21 +12,14 @@ import { useIsFocused } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import { usePrinterConnections } from '../contexts/PrinterConnectionsContext';
 import { useTheme } from '../contexts/ThemeContext';
-import { useSelectedPrinter } from '../contexts/SelectedPrinterContext';
 import { hexDe } from '../theme/temas';
 import { t, useIdioma } from '../i18n';
 import { getPrintStatus, isResumable, Printer } from '../types';
-import {
-  loadHistory,
-  formatDuration,
-  PrintRecord,
-} from '../utils/printHistory';
 import { useJanela } from '../theme/layout';
 import { fonteNumeros, raio, sombraCartao, temas } from '../theme/tokensV6';
 import { formatTicksToReadableTime } from '~/utils/FormatUtils';
 import { CartaoFila } from '../components/CartaoFila';
 import { urlMiniatura } from '../utils/miniatura';
-import { fatiadorDisponivel } from '../utils/fatiador/ponte';
 import {
   pausePrintCommand,
   resumePrintCommand,
@@ -60,12 +53,10 @@ export const InicioScreen = ({ navigation }: any) => {
   const { tema } = useTheme();
   const paleta = tema.paleta;
   const { printers, request } = usePrinterConnections();
-  const { mudarMaquina, mudarSecao } = useSelectedPrinter();
   const { height, expandida } = useJanela();
   const emFoco = useIsFocused();
   const duasColunas = expandida;
 
-  const [historico, setHistorico] = useState<PrintRecord[]>([]);
   const [inventario, setInventario] = useState<Inventario>({
     rolos: [],
     garrafas: [],
@@ -74,20 +65,11 @@ export const InicioScreen = ({ navigation }: any) => {
   const [escolhidaId, setEscolhidaId] = useState<string | undefined>(undefined);
   const [falhaImagem, setFalhaImagem] = useState(false);
 
-  useEffect(() => {
-    loadHistory()
-      .then(r => setHistorico(r))
-      .catch(() => {});
-  }, []);
-
   // Ao voltar do inventário ou do histórico, os números têm de ser os de agora.
   useEffect(() => {
     if (!emFoco) return;
     carregarInventario()
       .then(setInventario)
-      .catch(() => {});
-    loadHistory()
-      .then(setHistorico)
       .catch(() => {});
   }, [emFoco]);
 
@@ -238,54 +220,12 @@ export const InicioScreen = ({ navigation }: any) => {
         )
       : null);
 
-  const historicoDaMaquina = historico
-    .filter(r => !r.printerName || r.printerName === escolhida.printerName)
-    .slice(0, duasColunas ? 8 : height >= 1000 ? 5 : 4);
-
-  const atalhos = [
-    {
-      icone: 'videocam-outline',
-      etiqueta: t('inicio.camara'),
-      aoTocar: () => navigation.navigate('Camera', { printerId: escolhida.id }),
-      soFdm: true,
-    },
-    {
-      icone: 'folder-open-outline',
-      etiqueta: t('inicio.ficheiros'),
-      aoTocar: () => {
-        mudarMaquina(escolhida.id);
-        mudarSecao('ficheiros');
-        navigation.navigate('Impressora');
-      },
-    },
-    {
-      icone: 'stats-chart-outline',
-      etiqueta: t('history.title'),
-      aoTocar: () => navigation.navigate('History'),
-    },
-    {
-      icone: 'layers-outline',
-      etiqueta: t('inv.titulo'),
-      aoTocar: () => navigation.navigate('Inventario'),
-    },
-    // Só entra na edição `completa` (motor nativo presente).
-    ...(fatiadorDisponivel()
-      ? [
-          {
-            icone: 'cut-outline' as const,
-            etiqueta: t('fatiador.titulo'),
-            aoTocar: () => navigation.navigate('Fatiador'),
-          },
-        ]
-      : []),
-  ].filter(a => !(a.soFdm && resina));
-
   return (
     <SafeAreaView
       style={{ flex: 1, backgroundColor: hexDe(paleta.fundo) }}
       edges={['top']}
     >
-      <ScrollView contentContainerStyle={{ paddingBottom: 28 }}>
+      <ScrollView contentContainerStyle={{ paddingBottom: 140 }}>
         <View
           style={{
             flexDirection: 'row',
@@ -304,7 +244,7 @@ export const InicioScreen = ({ navigation }: any) => {
                 letterSpacing: 0.5,
               }}
             >
-              {t('inicio.titulo')}
+              {t('nav.agora')}
             </Text>
             <View
               style={{
@@ -1008,6 +948,8 @@ export const InicioScreen = ({ navigation }: any) => {
             );
           })}
 
+          <CartaoFila onAbrir={() => navigation.navigate('Fila')} />
+
           {/* consumíveis */}
           {(rolo || garrafa) && (
             <TouchableOpacity
@@ -1062,138 +1004,6 @@ export const InicioScreen = ({ navigation }: any) => {
               />
             </TouchableOpacity>
           )}
-
-          {/* atalhos */}
-          <View style={{ flexDirection: 'row', gap: 8 }}>
-            {atalhos.map(a => (
-              <TouchableOpacity
-                key={a.etiqueta}
-                onPress={a.aoTocar}
-                activeOpacity={0.8}
-                style={{
-                  ...cartao,
-                  flex: 1,
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  paddingVertical: 14,
-                  gap: 6,
-                }}
-              >
-                <Ionicons
-                  name={a.icone as any}
-                  size={18}
-                  color={hexDe(paleta.acentoTexto)}
-                />
-                <Text
-                  numberOfLines={1}
-                  adjustsFontSizeToFit
-                  minimumFontScale={0.8}
-                  style={{
-                    fontSize: 8.5,
-                    fontWeight: '800',
-                    color: hexDe(paleta.tintaSoft),
-                    letterSpacing: 0.5,
-                  }}
-                >
-                  {a.etiqueta.toUpperCase()}
-                </Text>
-              </TouchableOpacity>
-            ))}
-          </View>
-
-          <View
-            style={{ flexDirection: 'row', alignItems: 'center', marginTop: 4 }}
-          >
-            <Text
-              style={{
-                flex: 1,
-                fontSize: 13,
-                fontWeight: '700',
-                color: hexDe(paleta.tinta),
-              }}
-            >
-              {t('inicio.historico')}
-            </Text>
-            <TouchableOpacity onPress={() => navigation.navigate('History')}>
-              <Text
-                style={{
-                  fontSize: 12,
-                  fontWeight: '600',
-                  color: hexDe(paleta.acentoTexto),
-                }}
-              >
-                {t('inicio.verTudo')}
-              </Text>
-            </TouchableOpacity>
-          </View>
-
-          <View
-            style={{ ...cartao, paddingHorizontal: 13, paddingVertical: 4 }}
-          >
-            {historicoDaMaquina.length === 0 && (
-              <Text
-                style={{
-                  fontSize: 11,
-                  color: hexDe(paleta.tintaSoft),
-                  paddingVertical: 12,
-                  textAlign: 'center',
-                }}
-              >
-                {t('inicio.semHistorico')}
-              </Text>
-            )}
-            {historicoDaMaquina.map((registo, indice) => {
-              const falhou = registo.outcome === 'stopped';
-              return (
-                <View
-                  key={registo.id}
-                  style={{
-                    flexDirection: 'row',
-                    alignItems: 'center',
-                    gap: 10,
-                    paddingVertical: 10,
-                    borderTopWidth: indice === 0 ? 0 : 1,
-                    borderTopColor: hexDe(paleta.linha) + '66',
-                  }}
-                >
-                  <View
-                    style={{
-                      width: 24,
-                      height: 24,
-                      borderRadius: 12,
-                      backgroundColor: hexDe(paleta.fundoBaixo),
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                    }}
-                  >
-                    <Ionicons
-                      name={falhou ? 'close' : 'checkmark'}
-                      size={14}
-                      color={falhou ? hexDe(paleta.perigo) : hexDe(paleta.ok)}
-                    />
-                  </View>
-                  <Text
-                    numberOfLines={1}
-                    style={{
-                      flex: 1,
-                      fontSize: 12,
-                      fontWeight: '600',
-                      color: hexDe(paleta.tinta),
-                    }}
-                  >
-                    {nomeCurto(registo.filename) || registo.filename}
-                  </Text>
-                  <Text
-                    style={{ fontSize: 10, color: hexDe(paleta.tintaSoft) }}
-                  >
-                    {formatDuration(registo)}
-                  </Text>
-                </View>
-              );
-            })}
-          </View>
-
-          <CartaoFila onAbrir={() => navigation.navigate('Fila')} />
         </View>
       </ScrollView>
     </SafeAreaView>

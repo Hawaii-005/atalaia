@@ -26,6 +26,8 @@ import { fatiadorDisponivel } from '../utils/fatiador/ponte';
 import { FatiadorScreen } from '../screens/fatiador/FatiadorScreen';
 import PrinterIcon from '../components/icons/PrinterIcon';
 import { RailLateral } from '../components/RailLateral';
+import { BibliotecaScreen } from '../screens/BibliotecaScreen';
+import { DESTINOS } from './estrutura';
 import { BarraImpressaoActiva } from '../components/BarraImpressaoActiva';
 import { useJanela } from '../theme/layout';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -38,11 +40,13 @@ const Gaveta = createDrawerNavigator();
 const Root = createStackNavigator();
 
 /**
- * Três abas: Início, Impressora (pílulas + secções) e Definições.
+ * Quatro destinos da Precisão Laranja (fase 1): Agora, Máquinas, Biblioteca
+ * e Ajustes. Os nomes de rota internos antigos mantêm-se (ver estrutura.ts)
+ * para deep links e partilha continuarem a funcionar.
  *
  * Tudo o que se abre por cima — câmara, histórico, adicionar, descobrir, IP,
  * detalhe antigo — vive num único stack raiz, para não haver o mesmo ecrã
- * registado em três sítios.
+ * registado em vários sítios.
  */
 const Abas = () => {
   useIdioma();
@@ -56,15 +60,7 @@ const Abas = () => {
     <Tab.Navigator
       screenOptions={({ route }) => ({
         tabBarIcon: ({ focused, color, size }) => {
-          if (route.name === 'Inicio') {
-            return (
-              <Ionicons
-                name={focused ? 'home' : 'home-outline'}
-                size={size}
-                color={color}
-              />
-            );
-          }
+          const destino = DESTINOS.find(d => d.rota === route.name);
           if (route.name === 'Impressora') {
             return (
               <PrinterIcon
@@ -76,7 +72,9 @@ const Abas = () => {
           }
           return (
             <Ionicons
-              name={focused ? 'settings' : 'settings-outline'}
+              name={
+                (focused ? destino?.iconeActivo : destino?.iconeInactivo) as any
+              }
               size={size}
               color={color}
             />
@@ -86,7 +84,7 @@ const Abas = () => {
         tabBarActiveBackgroundColor: hexDe(tema.paleta.acentoSuave),
         tabBarItemStyle: {
           borderRadius: 18,
-          marginHorizontal: 10,
+          marginHorizontal: 4,
           marginVertical: 4,
         },
         tabBarInactiveTintColor: hexDe(tema.paleta.tintaSoft),
@@ -111,17 +109,22 @@ const Abas = () => {
       <Tab.Screen
         name="Inicio"
         component={InicioScreen}
-        options={{ title: t('inicio.titulo') }}
+        options={{ title: t('nav.agora') }}
       />
       <Tab.Screen
         name="Impressora"
         component={PrinterTabScreen}
-        options={{ title: t('aba.impressora') }}
+        options={{ title: t('nav.maquinas') }}
+      />
+      <Tab.Screen
+        name="Biblioteca"
+        component={BibliotecaScreen}
+        options={{ title: t('nav.biblioteca') }}
       />
       <Tab.Screen
         name="Settings"
         component={SettingsScreen}
-        options={{ title: t('settings.title') }}
+        options={{ title: t('nav.ajustes') }}
       />
     </Tab.Navigator>
   );
@@ -145,6 +148,7 @@ const ShellLargo = () => {
     >
       <Gaveta.Screen name="Inicio" component={InicioScreen} />
       <Gaveta.Screen name="Impressora" component={PrinterTabScreen} />
+      <Gaveta.Screen name="Biblioteca" component={BibliotecaScreen} />
       <Gaveta.Screen name="Settings" component={SettingsScreen} />
     </Gaveta.Navigator>
   );

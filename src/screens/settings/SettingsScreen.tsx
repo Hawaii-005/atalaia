@@ -744,7 +744,7 @@ export const SettingsScreen = () => {
       {isTablet ? (
         <View className="flex-1 flex-row">
           <View className="border-r border-line" style={{ width: 320 }}>
-            <Header title={t('settings.title')} subtitle={subtitulo} />
+            <Header title={t('nav.ajustes')} subtitle={subtitulo} />
             <View style={{ paddingHorizontal: 16, paddingTop: 8 }}>
               <CampoPesquisa valor={consulta} aoMudar={setConsulta} />
             </View>
@@ -754,7 +754,7 @@ export const SettingsScreen = () => {
         </View>
       ) : seccaoActual === null ? (
         <>
-          <Header title={t('settings.title')} subtitle={subtitulo} />
+          <Header title={t('nav.ajustes')} subtitle={subtitulo} />
           <View style={{ paddingHorizontal: 16, paddingTop: 8 }}>
             <CampoPesquisa valor={consulta} aoMudar={setConsulta} />
           </View>
@@ -763,7 +763,7 @@ export const SettingsScreen = () => {
       ) : (
         <>
           <Header
-            title={t('settings.title')}
+            title={t('nav.ajustes')}
             subtitle={t(META[seccaoActual].descricao)}
             onBack={() => setSeccaoAberta(null)}
           />

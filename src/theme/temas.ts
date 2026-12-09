@@ -33,8 +33,13 @@ export type Paleta = {
   /** tinta escura fixa, para fundos claros (ex.: aviso âmbar) */
   tintaFixa: string;
   ok: string;
+  okSuave: string;
   aviso: string;
+  avisoSuave: string;
   perigo: string;
+  perigoSuave: string;
+  /** superfície escura técnica (ilhas de telemetria, câmara) */
+  superficieEscura: string;
 };
 
 export type Tema = {
@@ -74,8 +79,12 @@ const traduzir = (p: PaletaV6): Paleta => ({
   acentoTexto: triplo(p.primaria),
   tintaFixa: TINTA_FIXA,
   ok: triplo(p.sucesso),
+  okSuave: triplo(p.sucessoFundo),
   aviso: triplo(p.aviso),
+  avisoSuave: triplo(p.avisoFundo),
   perigo: triplo(p.perigo),
+  perigoSuave: triplo(p.perigoFundo),
+  superficieEscura: triplo(p.cameraBase),
 });
 
 const DESCRICOES: Record<TemaId, string> = {

@@ -6,6 +6,7 @@ import { hexDe } from '../theme/temas';
 import { larguraRail } from '../theme/layout';
 import PrinterIcon from './icons/PrinterIcon';
 import { t, useIdioma } from '../i18n';
+import { DESTINOS } from '../navigation/estrutura';
 
 const ICONES: Record<
   string,
@@ -13,20 +14,27 @@ const ICONES: Record<
     activo: keyof typeof Ionicons.glyphMap;
     inactivo: keyof typeof Ionicons.glyphMap;
   }
-> = {
-  Inicio: { activo: 'home', inactivo: 'home-outline' },
-  Settings: { activo: 'settings', inactivo: 'settings-outline' },
-};
+> = Object.fromEntries(
+  DESTINOS.map(d => [
+    d.rota,
+    { activo: d.iconeActivo, inactivo: d.iconeInactivo },
+  ])
+) as Record<
+  string,
+  {
+    activo: keyof typeof Ionicons.glyphMap;
+    inactivo: keyof typeof Ionicons.glyphMap;
+  }
+>;
 
-const ROTULOS: Record<string, string> = {
-  Inicio: 'inicio.titulo',
-  Impressora: 'aba.impressora',
-  Settings: 'settings.title',
-};
+const ROTULOS: Record<string, string> = Object.fromEntries(
+  DESTINOS.map(d => [d.rota, d.rotulo])
+);
 
 /**
- * Rail de navegação para tablets (largura ≥ 600 dp). Mesmas três rotas da barra
- * inferior, para que `navigate('Impressora')` funcione em qualquer shell.
+ * Rail de navegação para tablets (largura ≥ 600 dp). Mesmos quatro destinos
+ * da barra inferior, para que `navigate('Impressora')` funcione em qualquer
+ * shell. Sem atalho extra para a fila: a fila vive na Biblioteca.
  */
 export const RailLateral = ({ state, navigation }: any) => {
   useIdioma();
@@ -98,37 +106,6 @@ export const RailLateral = ({ state, navigation }: any) => {
           </TouchableOpacity>
         );
       })}
-
-      <TouchableOpacity
-        accessibilityRole="button"
-        accessibilityLabel={t('fila.titulo')}
-        onPress={() => navigation.getParent()?.navigate('Fila')}
-        style={{
-          width: larguraRail - 16,
-          minHeight: 64,
-          borderRadius: 18,
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: 4,
-          paddingVertical: 8,
-        }}
-      >
-        <Ionicons
-          name="list-outline"
-          size={24}
-          color={hexDe(paleta.tintaSoft)}
-        />
-        <Text
-          numberOfLines={1}
-          style={{
-            fontSize: 11,
-            fontWeight: '600',
-            color: hexDe(paleta.tintaSoft),
-          }}
-        >
-          {t('fila.curto')}
-        </Text>
-      </TouchableOpacity>
     </View>
   );
 };
