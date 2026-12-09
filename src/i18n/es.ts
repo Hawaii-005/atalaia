@@ -618,6 +618,7 @@ const es = {
   'inicio.pronta': 'Lista',
   'inicio.prontaResina': 'Lista para imprimir',
   'inicio.falta': 'Quedan {t}',
+  'barra.abrir': 'Abrir {nome}, imprimiendo al {progresso}',
   'inicio.semLigacao': 'Desconectada',
   'inicio.camara': 'Cámara',
   'inicio.aoVivo': 'EN DIRECTO',

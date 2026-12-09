@@ -79,7 +79,8 @@ const traduzir = (p: PaletaV6): Paleta => ({
 });
 
 const DESCRICOES: Record<TemaId, string> = {
-  ametista: 'Azul-noite com roxo. O predefinido.',
+  oficina: 'Porcelana quente, teal e laranja. O predefinido.',
+  ametista: 'Azul-noite com roxo. Escuro, para a noite.',
   esmeralda: 'Verde profundo, para quem prefere calma.',
   cobre: 'Laranja quente sobre castanho-escuro.',
   citrino: 'Verde-lima com laranja nos avisos.',
@@ -94,12 +95,14 @@ const construir = (id: TemaId): Tema => {
     nome: nomesDosTemas[id],
     descricao: DESCRICOES[id],
     escuro: paleta.modo === 'escuro',
-    amostra: [paleta.cartao, paleta.primaria, paleta.fundo],
+    // fundo + acção + calor: é o trio que distingue cada tema no selector
+    amostra: [paleta.fundo, paleta.primaria, paleta.bico],
     paleta: traduzir(paleta),
   };
 };
 
 export const TEMAS: Record<TemaId, Tema> = {
+  oficina: construir('oficina'),
   ametista: construir('ametista'),
   esmeralda: construir('esmeralda'),
   cobre: construir('cobre'),
@@ -109,6 +112,7 @@ export const TEMAS: Record<TemaId, Tema> = {
 };
 
 export const ORDEM_TEMAS: TemaId[] = [
+  'oficina',
   'ametista',
   'esmeralda',
   'cobre',

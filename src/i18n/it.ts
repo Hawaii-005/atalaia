@@ -620,6 +620,7 @@ const it = {
   'inicio.pronta': 'Pronta',
   'inicio.prontaResina': 'Pronta a stampare',
   'inicio.falta': 'Mancano {t}',
+  'barra.abrir': 'Apri {nome}, stampa al {progresso}',
   'inicio.semLigacao': 'Disconnessa',
   'inicio.camara': 'Videocamera',
   'inicio.aoVivo': 'IN DIRETTA',

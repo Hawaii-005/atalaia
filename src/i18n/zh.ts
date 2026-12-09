@@ -576,6 +576,7 @@ const zh = {
   'inicio.pronta': '就绪',
   'inicio.prontaResina': '已准备好打印',
   'inicio.falta': '剩余 {t}',
+  'barra.abrir': '打开 {nome}，打印进度 {progresso}',
   'inicio.semLigacao': '未连接',
   'inicio.camara': '摄像头',
   'inicio.aoVivo': '实时',

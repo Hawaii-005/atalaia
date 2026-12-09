@@ -720,6 +720,7 @@ const en = {
   'inicio.pronta': 'Ready',
   'inicio.prontaResina': 'Ready to print',
   'inicio.falta': '{t} left',
+  'barra.abrir': 'Open {nome}, printing at {progresso}',
   'inicio.semLigacao': 'Disconnected',
   'inicio.camara': 'Camera',
   'inicio.aoVivo': 'LIVE',

@@ -74,14 +74,18 @@ export const SecaoResina = ({
             motivo={motivo(disp.home)}
           />
         </View>
-        <Text style={estilos.nota}>{motivo(disp.movimento)}</Text>
+        <Text style={[estilos.nota, { color: hexDe(p.tintaSoft) }]}>
+          {motivo(disp.movimento)}
+        </Text>
       </View>
 
       <View style={[estilos.cartao, { borderColor: hexDe(p.linha) }]}>
         <Text style={[estilos.rotulo, { color: hexDe(p.tinta) }]}>
           {t('controlos.luz')}
         </Text>
-        <Text style={estilos.nota}>{motivo(disp.luz)}</Text>
+        <Text style={[estilos.nota, { color: hexDe(p.tintaSoft) }]}>
+          {motivo(disp.luz)}
+        </Text>
       </View>
 
       <View style={[estilos.cartao, { borderColor: hexDe(p.linha) }]}>
@@ -93,13 +97,18 @@ export const SecaoResina = ({
           t('controlos.saturn.semVentoinhas'),
           t('controlos.saturn.semTemperatura'),
         ].map(linha => (
-          <Text key={linha} style={estilos.linhaLista}>
+          <Text
+            key={linha}
+            style={[estilos.linhaLista, { color: hexDe(p.tintaSoft) }]}
+          >
             {`· ${linha}`}
           </Text>
         ))}
       </View>
 
-      <Text style={estilos.nota}>{t('controlos.saturn.avisoUV')}</Text>
+      <Text style={[estilos.nota, { color: hexDe(p.tintaSoft) }]}>
+        {t('controlos.saturn.avisoUV')}
+      </Text>
 
       <TouchableOpacity
         onPress={onParar}
@@ -178,8 +187,8 @@ const estilos = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  nota: { fontSize: 11, color: '#8a8a8a' },
-  linhaLista: { fontSize: 12, color: '#8a8a8a' },
+  nota: { fontSize: 11 },
+  linhaLista: { fontSize: 12 },
   parar: {
     minHeight: 48,
     borderRadius: 12,

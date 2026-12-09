@@ -624,6 +624,7 @@ const fr = {
   'inicio.pronta': 'Prête',
   'inicio.prontaResina': 'Prête à imprimer',
   'inicio.falta': '{t} restantes',
+  'barra.abrir': 'Ouvrir {nome}, impression à {progresso}',
   'inicio.semLigacao': 'Déconnectée',
   'inicio.camara': 'Caméra',
   'inicio.aoVivo': 'EN DIRECT',

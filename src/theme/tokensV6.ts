@@ -10,6 +10,7 @@ import type { EstadoTrabalho } from '../types';
 // ───────────────────────── Paleta ─────────────────────────
 
 export type NomeTema =
+  | 'oficina'
   | 'ametista'
   | 'esmeralda'
   | 'cobre'
@@ -52,11 +53,48 @@ export interface Paleta {
 }
 
 /**
- * Seis temas com o mesmo conceito visual, dois deles claros. Os nomes são de
- * pedra e metal; «Meia-noite» (o predefinido) usa o azul-noite do conceito de
- * 2026. O identificador interno continua `ametista` para não perder a escolha
- * já guardada nos telefones que têm a app instalada.
+ * Sete temas: «Oficina Clara» (claro, o predefinido desde 2026-12-09) e os
+ * seis anteriores, de pedra e metal, incluindo o escuro «Meia-noite» como
+ * opção nocturna. Os identificadores antigos mantêm-se para não perder a
+ * escolha já guardada nos telefones que têm a app instalada: quem escolheu
+ * um tema continua com ele; só instalações novas (ou sem escolha guardada)
+ * arrancam em Oficina Clara.
  */
+/**
+ * «Oficina Clara» — conceito B escolhido pelo Bruno (2026-12-09) e novo
+ * predefinido: porcelana quente, teal como acção principal e laranja só
+ * para calor/acento. O vermelho continua reservado a perigo/parar, para a
+ * cor de marca nunca se confundir com um estado destrutivo. Os pares
+ * texto/fundo têm contraste verificado em tests/temas.test.ts.
+ */
+const oficinaClara: Paleta = {
+  modo: 'claro',
+  fundo: '#F7F3EC',
+  cartao: '#FFFDF8',
+  cartaoAlt: '#F1EADD',
+  trilha: '#E4D9C4',
+  contorno: '#D9CCB2',
+  barraNav: '#FFFDF8',
+  pilulaNav: '#D3ECE6',
+  texto: '#29241D',
+  textoSecundario: '#655C4F',
+  primaria: '#0F766E',
+  textoSobrePrimaria: '#FFFFFF',
+  sucesso: '#166534',
+  sucessoFundo: '#DCF0DF',
+  aviso: '#92400E',
+  avisoFundo: '#FBEED3',
+  perigo: '#B91C1C',
+  perigoFundo: '#FBE3E0',
+  textoSobrePerigo: '#FFFFFF',
+  bico: '#C2410C',
+  mesa: '#0F766E',
+  camara: '#166534',
+  sobreposicao: 'rgba(43,33,20,0.48)',
+  cameraTopo: '#E9DFCC',
+  cameraBase: '#C9B998',
+};
+
 const meiaNoite: Paleta = {
   modo: 'escuro',
   fundo: '#05080F',
@@ -229,6 +267,7 @@ const azulejo: Paleta = {
 };
 
 export const temas: Record<NomeTema, Paleta> = {
+  oficina: oficinaClara,
   ametista: meiaNoite,
   esmeralda,
   cobre,
@@ -236,9 +275,10 @@ export const temas: Record<NomeTema, Paleta> = {
   quartzo,
   azulejo,
 };
-export const temaPredefinido: NomeTema = 'ametista';
+export const temaPredefinido: NomeTema = 'oficina';
 
 export const nomesDosTemas: Record<NomeTema, string> = {
+  oficina: 'Oficina Clara',
   ametista: 'Meia-noite',
   esmeralda: 'Esmeralda',
   cobre: 'Cobre',
@@ -248,7 +288,7 @@ export const nomesDosTemas: Record<NomeTema, string> = {
 };
 
 export const obterPaleta = (nome: NomeTema | undefined): Paleta =>
-  temas[nome ?? temaPredefinido] ?? meiaNoite;
+  temas[nome ?? temaPredefinido] ?? oficinaClara;
 
 // ───────────────────────── Forma e espaço ─────────────────────────
 
@@ -266,15 +306,37 @@ export const espaco = {
 export const margemEcra = 16;
 
 export const raio = {
-  cartao: 20,
-  interno: 14, //   botões, campos, linhas seleccionadas, miniaturas
-  botao: 14,
+  cartao: 24,
+  interno: 16, //   botões, campos, linhas seleccionadas, miniaturas
+  botao: 16,
   pilulaNav: 15, // pílula do item activo na barra
   chip: 999, //     chips, pílulas de estado, interruptor, trilho de slider
   painel: 28, //    painel inferior (diálogos) e ecrã de câmara
 } as const;
 
 export const contornoLargura = { fino: 1, normal: 1.5, forte: 2 } as const;
+
+/**
+ * Sombra suave dos cartões. No claro (Oficina Clara) é quente e difusa, para
+ * os cartões «flutuarem» sobre a porcelana sem contorno duro; no escuro é
+ * quase só elevação, porque sombra preta sobre fundo preto não se lê.
+ */
+export const sombraCartao = (p: Paleta) =>
+  p.modo === 'claro'
+    ? {
+        shadowColor: '#8A6D3B',
+        shadowOffset: { width: 0, height: 6 },
+        shadowOpacity: 0.14,
+        shadowRadius: 16,
+        elevation: 3,
+      }
+    : {
+        shadowColor: '#000000',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.35,
+        shadowRadius: 12,
+        elevation: 3,
+      };
 
 // ───────────────────────── Tipografia ─────────────────────────
 // Família: Inter (a mesma do Figma). Se não estiver incluída, a app cai em Roboto.

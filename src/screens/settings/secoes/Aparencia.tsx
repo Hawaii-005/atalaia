@@ -49,7 +49,7 @@ export const SecaoAparencia = ({ ctx, visivel }: PropsSecao) => {
           <Text className="text-[10px] text-ink-soft mt-0.5">
             {TEMAS[ctx.temaId]?.descricao ?? t('settings.ajudaTema')}
           </Text>
-          <View className="flex-row mt-2.5" style={{ gap: 8 }}>
+          <View className="flex-row flex-wrap mt-2.5" style={{ gap: 8 }}>
             {ORDEM_TEMAS.map(id => {
               const item = TEMAS[id];
               const activo = ctx.temaId === id;
@@ -114,6 +114,12 @@ export const SecaoAparencia = ({ ctx, visivel }: PropsSecao) => {
                       />
                     </View>
                   </View>
+                  <Text
+                    numberOfLines={1}
+                    className={`text-[10px] mt-1 ${activo ? 'font-bold text-ink' : 'text-ink-soft'}`}
+                  >
+                    {item.nome}
+                  </Text>
                 </TouchableOpacity>
               );
             })}

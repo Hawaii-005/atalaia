@@ -27,8 +27,8 @@ export const Cartao = ({
   cor: string;
   children: React.ReactNode;
 }) => (
-  <View className="rounded-xl border border-line bg-cartao overflow-hidden">
-    <View className="flex-row items-center px-4 pt-3 pb-2 border-b border-line bg-[#070A10]">
+  <View className="rounded-3xl border border-line bg-cartao overflow-hidden">
+    <View className="flex-row items-center px-4 pt-3 pb-2 border-b border-line bg-canvas-sunken">
       <View
         className="w-6 h-6 rounded-[6px] items-center justify-center"
         style={{ backgroundColor: cor + '22' }}

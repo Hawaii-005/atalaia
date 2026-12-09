@@ -104,7 +104,7 @@ export const CartaoMovimento = ({
           flexDirection: 'row',
           alignItems: 'center',
           justifyContent: 'space-between',
-          backgroundColor: '#070A10',
+          backgroundColor: hexDe(p.fundoBaixo),
           borderWidth: 1,
           borderColor: hexDe(p.linha),
           borderRadius: 10,

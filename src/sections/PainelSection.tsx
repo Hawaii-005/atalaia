@@ -620,9 +620,9 @@ export const PainelSection = ({
                   position: 'absolute',
                   top: 8,
                   right: 8,
-                  width: 40,
-                  height: 40,
-                  borderRadius: 13,
+                  width: 48,
+                  height: 48,
+                  borderRadius: 16,
                   alignItems: 'center',
                   justifyContent: 'center',
                   backgroundColor: luz

@@ -1,4 +1,5 @@
 import React from 'react';
+import { View } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createStackNavigator } from '@react-navigation/stack';
 import { createDrawerNavigator } from '@react-navigation/drawer';
@@ -25,6 +26,7 @@ import { fatiadorDisponivel } from '../utils/fatiador/ponte';
 import { FatiadorScreen } from '../screens/fatiador/FatiadorScreen';
 import PrinterIcon from '../components/icons/PrinterIcon';
 import { RailLateral } from '../components/RailLateral';
+import { BarraImpressaoActiva } from '../components/BarraImpressaoActiva';
 import { useJanela } from '../theme/layout';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../contexts/ThemeContext';
@@ -81,6 +83,12 @@ const Abas = () => {
           );
         },
         tabBarActiveTintColor: hexDe(tema.paleta.acentoTexto),
+        tabBarActiveBackgroundColor: hexDe(tema.paleta.acentoSuave),
+        tabBarItemStyle: {
+          borderRadius: 18,
+          marginHorizontal: 10,
+          marginVertical: 4,
+        },
         tabBarInactiveTintColor: hexDe(tema.paleta.tintaSoft),
         tabBarLabelStyle: {
           fontSize: 12,
@@ -145,7 +153,13 @@ const ShellLargo = () => {
 const Conteudo = () => {
   const { compacta } = useJanela();
   useConsumoFilamento();
-  return compacta ? <Abas /> : <ShellLargo />;
+  return (
+    <View style={{ flex: 1 }}>
+      {compacta ? <Abas /> : <ShellLargo />}
+      {/* Progresso sempre à vista, seja qual for a aba. */}
+      <BarraImpressaoActiva />
+    </View>
+  );
 };
 
 export const AppNavigator = () => (

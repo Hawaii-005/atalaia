@@ -127,7 +127,9 @@ export const CartaoVentilacao = ({
         })}
       </View>
       {motivo('velocidade') ? (
-        <Text style={estilos.motivo}>{motivo('velocidade')}</Text>
+        <Text style={[estilos.motivo, { color: hexDe(p.tintaSoft) }]}>
+          {motivo('velocidade')}
+        </Text>
       ) : null}
 
       <View style={estilos.separador} />
@@ -174,7 +176,9 @@ export const CartaoVentilacao = ({
         </View>
       ))}
       {motivo('ventoinhas') ? (
-        <Text style={estilos.motivo}>{motivo('ventoinhas')}</Text>
+        <Text style={[estilos.motivo, { color: hexDe(p.tintaSoft) }]}>
+          {motivo('ventoinhas')}
+        </Text>
       ) : null}
     </View>
   );
@@ -192,5 +196,5 @@ const estilos = StyleSheet.create({
     justifyContent: 'center',
   },
   separador: { height: 1, backgroundColor: 'rgba(128,128,128,0.2)' },
-  motivo: { fontSize: 11, color: '#8a8a8a' },
+  motivo: { fontSize: 11 },
 });
