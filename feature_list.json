@@ -12,7 +12,9 @@
       "id": "feat-002",
       "name": "Feedback Táctil & Animações Consistentes",
       "description": "Aplicar regras better-ui: unificar feedback de toque e suporte a prefers-reduced-motion",
-      "dependencies": ["feat-001"],
+      "dependencies": [
+        "feat-001"
+      ],
       "status": "passing",
       "evidence": "OPACIDADE_TOQUE = 0.75 em theme/botoes.ts; PulsingDot com AccessibilityInfo.isReduceMotionEnabled; 599 testes passaram."
     },
@@ -20,7 +22,9 @@
       "id": "feat-003",
       "name": "Higiene de Dependências em React Hooks",
       "description": "Corrigir os 13 avisos de react-hooks/exhaustive-deps para prevenir fechos obsoletos no WebSocket e navegação",
-      "dependencies": ["feat-001"],
+      "dependencies": [
+        "feat-001"
+      ],
       "status": "passing",
       "evidence": "Todos os 13 avisos resolvidos (0 avisos restantes). 51/51 suites e 599/599 testes passaram."
     },
@@ -28,9 +32,21 @@
       "id": "feat-004",
       "name": "Concentricidade Geométrica de Superfícies",
       "description": "Ajustar raios de borda em cartões aninhados seguindo a regra outer_radius = inner_radius + padding",
-      "dependencies": ["feat-002"],
+      "dependencies": [
+        "feat-002"
+      ],
       "status": "planned",
       "evidence": ""
+    },
+    {
+      "id": "feat-005",
+      "name": "Fronteira de rede local (pedirLocal)",
+      "description": "Migrar todas as chamadas fetch às impressoras para pedirLocal com módulo nativo genérico; redirects para fora da rede privada recusados",
+      "dependencies": [
+        "feat-001"
+      ],
+      "status": "passing",
+      "evidence": "61 suites, 729 testes passaram, 2 skipped; tsc --noEmit limpo; ESLint 0 erros nos ficheiros alterados. Kotlin não compilado (sem SDK local) nem testado em hardware. CI ganhou job android-compile (:app:compileReleaseKotlin) para compilar o Kotlin nos PRs."
     }
   ]
 }

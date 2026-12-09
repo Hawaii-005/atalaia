@@ -2,7 +2,7 @@
 
 ## Estado Atual
 
-**Data:** 2026-11-09
+**Data:** 2026-12-09
 **Funcionalidade Ativa:** feat-002 - Feedback Táctil & Animações Consistentes
 **Baseline de Testes:** 51 suites / 599 testes a passar (100% verde)
 
@@ -32,3 +32,15 @@
 - `src/contexts/PrinterConnectionsContext.tsx` - Consolidação de imports de erros e comandos.
 - `feature_list.json` - Inicialização do rastreio de tarefas do projeto.
 - `progress.md` - Registo de sessão e decisões arquiteturais.
+
+## 2026-12-09 — Fronteira de rede local
+
+- Branch `fix/http-local-fronteira` sobre a main com o PR #36 mergeado.
+- `HttpLocal` nativo ganhou pedido genérico (método/cabeçalhos/texto/multipart); consola, preview, camadas, upload, miniaturas, inventário e descoberta migrados de `fetch` directo para `pedirLocal`.
+- Descargas binárias (`downloadAsync`), câmara/WebView e WebSocket ficam fora, documentados em `docs/seguranca.md`; host inicial das descargas validado.
+- Verificação: 61 suites / 729 testes, tsc limpo, ESLint 0 erros. Sem compilação Android nem hardware real.
+
+## 2026-12-09 — Compilação Android na CI
+
+- Novo job `android-compile` em `.github/workflows/ci.yml`: Node 20 + Java 17 (Temurin), cache npm/Gradle, `./gradlew :app:compileReleaseKotlin` — compila o Kotlin/Java da app (incl. `HttpLocalModule.kt`) sem APK nem chave de release.
+- Objectivo: erros de compilação nativa passam a aparecer nos PRs; continua sem teste em hardware real.

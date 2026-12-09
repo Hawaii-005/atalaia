@@ -4,6 +4,7 @@ import { Buffer } from 'buffer';
 import dgram from 'react-native-udp';
 import { getDiscoveryAddress } from './printerDiscoverySafety';
 import { FirmwareFlavor } from '../types';
+import { pedirLocal } from './httpLocal';
 
 export interface DiscoveredPrinter {
   ip: string;
@@ -277,12 +278,11 @@ export const probeMoonraker = async (
 
   for (const porta of portas) {
     try {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
-      const res = await fetch(`http://${ip}${porta}/server/info`, {
-        signal: controller.signal,
-      });
-      clearTimeout(timer);
+      const res = await pedirLocal(
+        `http://${ip}${porta}/server/info`,
+        {},
+        timeoutMs
+      );
       if (res.ok) {
         const data = await res.json();
         if (data?.result) {

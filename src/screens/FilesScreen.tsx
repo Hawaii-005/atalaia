@@ -1,4 +1,5 @@
 import { enderecoDe } from '../utils/rede';
+import { hostPrivado } from '../utils/httpLocal';
 import React, {
   useCallback,
   useEffect,
@@ -559,10 +560,9 @@ export const FilesScreen = ({
     try {
       // A impressora não aceita renomear por comando: copia-se o ficheiro com
       // o nome novo e apaga-se o original.
-      const descarga = await FileSystem.downloadAsync(
-        `http://${enderecoDe(printer)}:3030${aRenomear.name}`,
-        destino
-      );
+      const urlDescarga = `http://${enderecoDe(printer)}:3030${aRenomear.name}`;
+      if (!hostPrivado(urlDescarga)) throw new Error('host_fora_da_rede');
+      const descarga = await FileSystem.downloadAsync(urlDescarga, destino);
       if (descarga.status !== 200) throw new Error('descarga');
       await uploadGcode(
         enderecoDe(printer),

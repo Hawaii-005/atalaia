@@ -8,6 +8,7 @@ import {
   filamentosDoCabecalho,
 } from '../utils/gcodeCores';
 import { urlGcode } from '../utils/miniatura';
+import { pedirLocal } from '../utils/httpLocal';
 
 export interface GcodePreview {
   path: string;
@@ -209,7 +210,7 @@ export const useGcodePreview = (
       setLoading(true);
       try {
         // O servidor da impressora responde 416 a pedidos Range — sem cabeçalho.
-        const response = await comVez(() => fetch(url));
+        const response = await comVez(() => pedirLocal(url, {}, 60000));
         if (cancelado.atual) return;
         if (!response.ok) {
           cacheRef.current[url] = {

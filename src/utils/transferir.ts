@@ -2,6 +2,7 @@ import * as FileSystem from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
 
 import { urlGcode } from './miniatura';
+import { hostPrivado } from './httpLocal';
 
 /**
  * Descarrega um .gcode da impressora para a memória temporária da app.
@@ -27,8 +28,10 @@ export const descarregarGcode = async (
     await FileSystem.makeDirectoryAsync(pasta, { intermediates: true });
   const destino = `${pasta}${limpo}`;
 
+  const url = urlGcode(ip, limpo, isMoonraker);
+  if (!hostPrivado(url)) throw new Error('host_fora_da_rede');
   const tarefa = FileSystem.createDownloadResumable(
-    urlGcode(ip, limpo, isMoonraker),
+    url,
     destino,
     {},
     progresso => {

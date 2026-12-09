@@ -13,6 +13,7 @@ import Svg, { Path } from 'react-native-svg';
 import { t } from '../../i18n';
 import { useTheme } from '../../contexts/ThemeContext';
 import { urlGcode } from '../../utils/miniatura';
+import { pedirLocal } from '../../utils/httpLocal';
 import { hexDe } from '../../theme/temas';
 import {
   CamadasGcode,
@@ -150,7 +151,11 @@ export const Camadas = ({
   const carregar = useCallback(async () => {
     setEstado('aCarregar');
     try {
-      const resposta = await fetch(urlDoFicheiro(printerIp, nome, isMoonraker));
+      const resposta = await pedirLocal(
+        urlDoFicheiro(printerIp, nome, isMoonraker),
+        {},
+        60000
+      );
       if (!resposta.ok) {
         const motivo = (await resposta.text().catch(() => '')).toLowerCase();
         // Enquanto imprime, o servidor do firmware responde «device busy» e

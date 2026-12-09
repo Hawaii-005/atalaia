@@ -1,6 +1,8 @@
 import * as FileSystem from 'expo-file-system';
 import SparkMD5 from 'spark-md5';
 
+import { pedirLocal } from './httpLocal';
+
 const CHUNK_SIZE = 1024 * 1024;
 const TEMPO_LIMITE_BLOCO_MS = 60000;
 const uploadUrl = (ip: string) => `http://${ip}:3030/uploadFile/upload`;
@@ -68,22 +70,16 @@ export const uploadGcode = async (
       type: 'application/octet-stream',
     } as unknown as Blob);
 
-    const controller = new AbortController();
-    const relogio = setTimeout(() => controller.abort(), 120000);
-    try {
-      const response = await fetch(urlMoonraker, {
-        method: 'POST',
-        body: form,
-        signal: controller.signal,
-      });
-      if (!response.ok) {
-        throw new Error(`Erro HTTP Moonraker upload: ${response.status}`);
-      }
-      onProgresso?.(total, total);
-      return;
-    } finally {
-      clearTimeout(relogio);
+    const response = await pedirLocal(
+      urlMoonraker,
+      { method: 'POST', body: form },
+      120000
+    );
+    if (!response.ok) {
+      throw new Error(`Erro HTTP Moonraker upload: ${response.status}`);
     }
+    onProgresso?.(total, total);
+    return;
   }
 
   // The printer verifies the whole-file MD5 before accepting the transfer.
@@ -129,27 +125,27 @@ export const uploadGcode = async (
 
     // Timeout: sem isto um pedido que não responde deixa o envio pendurado
     // para sempre. O ficheiro temporário sai sempre, mesmo em erro.
-    const controller = new AbortController();
-    const relogio = setTimeout(() => controller.abort(), TEMPO_LIMITE_BLOCO_MS);
     try {
-      const response = await fetch(uploadUrl(printerIp), {
-        method: 'POST',
-        body: form,
-        signal: controller.signal,
-      });
+      const response = await pedirLocal(
+        uploadUrl(printerIp),
+        { method: 'POST', body: form },
+        TEMPO_LIMITE_BLOCO_MS
+      );
       const payload = await response.json().catch(() => null);
       if (!response.ok || !payload?.success) {
         throw new Error(`Falhou no byte ${position}`);
       }
     } catch (erro) {
-      if (erro instanceof Error && erro.name === 'AbortError') {
+      if (
+        erro instanceof Error &&
+        (erro.name === 'AbortError' || /timed? ?out/i.test(erro.message))
+      ) {
         throw new Error(
           `A impressora não respondeu ao bloco do byte ${position} em 60 s`
         );
       }
       throw erro;
     } finally {
-      clearTimeout(relogio);
       await FileSystem.deleteAsync(chunkUri, { idempotent: true }).catch(
         () => undefined
       );
