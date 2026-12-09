@@ -4,8 +4,12 @@
  * A versão 1 só levava impressoras e preferências; a versão 2 acrescenta o
  * inventário de filamento; a versão 3 acrescenta o registo de ficheiros
  * (favoritos, reimpressões, última impressão, etiquetas); a versão 4
- * acrescenta a fila de impressão. O import aceita todas: um backup antigo
- * entra sem erro e simplesmente não traz o que não tinha.
+ * acrescenta a fila de impressão; a versão 5 acrescenta a identidade da
+ * impressora (`id`, `kind`, `firmware`, `sdcpId`), sem a qual uma Saturn ou
+ * uma Centauri em Moonraker restaurava como FDM/SDCP e a fila, os filamentos
+ * e os registos de ficheiros ficavam ligados a um `printerId` inexistente.
+ * O import aceita todas: um backup antigo entra sem erro e simplesmente não
+ * traz o que não tinha.
  */
 import {
   EstadoFilamentos,
@@ -16,15 +20,29 @@ import { EstadoFicheiros } from './ficheiros/modelo';
 import { lerRegistos } from './ficheiros/armazenamento';
 import { ItemFila } from './fila/modelo';
 import { lerItens } from './fila/armazenamento';
+import type { FirmwareFlavor, PrinterKind } from '../types';
 
-export const VERSAO_BACKUP = 4;
+export const VERSAO_BACKUP = 5;
 
 export interface BackupImpressora {
+  /** Id local na instalação de origem (versão 5+); ausente em backups antigos. */
+  id?: string;
   printerName: string;
   ipAddress: string;
   alternateIp?: string;
   mainboardId?: string;
+  kind?: PrinterKind;
+  firmware?: FirmwareFlavor;
+  sdcpId?: string;
 }
+
+/** `printerId` da instalação de origem → `printerId` nesta instalação. */
+export type MapaIdsImpressoras = Record<string, string>;
+
+const remapearPrinterId = (
+  printerId: string,
+  mapa: MapaIdsImpressoras
+): string => mapa[printerId] ?? printerId;
 
 export interface BackupFilamentos {
   bobinas: unknown[];
@@ -103,12 +121,19 @@ export const lerBackup = (texto: string): Backup => {
         if (typeof p?.printerName !== 'string') return null;
         if (typeof p?.ipAddress !== 'string') return null;
         return {
+          id: typeof p.id === 'string' && p.id ? p.id : undefined,
           printerName: p.printerName,
           ipAddress: p.ipAddress,
           alternateIp:
             typeof p.alternateIp === 'string' ? p.alternateIp : undefined,
           mainboardId:
             typeof p.mainboardId === 'string' ? p.mainboardId : undefined,
+          kind: p.kind === 'fdm' || p.kind === 'resin' ? p.kind : undefined,
+          firmware:
+            p.firmware === 'sdcp' || p.firmware === 'moonraker'
+              ? p.firmware
+              : undefined,
+          sdcpId: typeof p.sdcpId === 'string' ? p.sdcpId : undefined,
         };
       })
       .filter((item): item is BackupImpressora => item !== null),
@@ -172,14 +197,28 @@ const unirPor = <T>(
  */
 export const importarFilamentos = (
   actual: EstadoFilamentos,
-  backup: Backup
+  backup: Backup,
+  mapaIds: MapaIdsImpressoras = {}
 ): { estado: EstadoFilamentos; bobinasNovas: number } => {
   if (!backup.filamentos) return { estado: actual, bobinasNovas: 0 };
 
-  const importado = migrarEstado({
+  const migrado = migrarEstado({
     ...backup.filamentos,
     versao: VERSAO_ESQUEMA,
   });
+  // Sem remapear, bobinas/garrafas/pendentes/usos ficam ligados ao
+  // `printerId` da instalação de origem, que pode não existir aqui.
+  const comPrinterId = <T extends { printerId: string }>(item: T): T => ({
+    ...item,
+    printerId: remapearPrinterId(item.printerId, mapaIds),
+  });
+  const importado: EstadoFilamentos = {
+    ...migrado,
+    bobinas: migrado.bobinas.map(comPrinterId),
+    garrafas: migrado.garrafas.map(comPrinterId),
+    pendentes: migrado.pendentes.map(comPrinterId),
+    usos: migrado.usos.map(comPrinterId),
+  };
   const bobinas = unirPor(actual.bobinas, importado.bobinas, b => b.id);
   const garrafas = unirPor(actual.garrafas, importado.garrafas, g => g.id);
   const pendentes = unirPor(actual.pendentes, importado.pendentes, p => p.id);
@@ -205,10 +244,24 @@ export const importarFilamentos = (
  */
 export const importarFicheiros = (
   actual: EstadoFicheiros,
-  backup: Backup
+  backup: Backup,
+  mapaIds: MapaIdsImpressoras = {}
 ): { estado: EstadoFicheiros; novos: number } => {
   if (!backup.ficheiros) return { estado: actual, novos: 0 };
-  const importados = lerRegistos(backup.ficheiros.registos);
+  const importados = lerRegistos(backup.ficheiros.registos).map(registo => {
+    const printerId = remapearPrinterId(registo.printerId, mapaIds);
+    if (printerId === registo.printerId) return registo;
+    // A chave leva o printerId como prefixo; troca-se só o prefixo para
+    // manter o resto da identidade (nome e tamanho) tal como estava.
+    const prefixoAntigo = `${registo.printerId}|`;
+    return {
+      ...registo,
+      printerId,
+      chave: registo.chave.startsWith(prefixoAntigo)
+        ? `${printerId}|${registo.chave.slice(prefixoAntigo.length)}`
+        : registo.chave,
+    };
+  });
   const mapa = new Map(
     actual.registos.map(registo => [registo.chave, registo])
   );
@@ -229,10 +282,14 @@ export const importarFicheiros = (
  */
 export const importarFila = (
   actual: ItemFila[],
-  backup: Backup
+  backup: Backup,
+  mapaIds: MapaIdsImpressoras = {}
 ): { fila: ItemFila[]; novos: number } => {
   if (!backup.fila) return { fila: actual, novos: 0 };
-  const importados = lerItens(backup.fila.itens);
+  const importados = lerItens(backup.fila.itens).map(item => ({
+    ...item,
+    printerId: remapearPrinterId(item.printerId, mapaIds),
+  }));
   const porId = new Map(actual.map(item => [item.id, item]));
   let novos = 0;
   const fila = [...actual];

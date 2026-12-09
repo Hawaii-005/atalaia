@@ -81,17 +81,24 @@ export interface ItemNovaFila {
 
 export interface PrinterConnectionsContextType {
   printers: Printer[];
+  /**
+   * Acrescenta (ou actualiza, se já existir a mesma impressora) e devolve o
+   * id local resultante — é o que permite ao restauro de um backup remapear
+   * o `printerId` antigo para o desta instalação.
+   */
   addPrinter: (
     printerName: string,
     ipAddress: string,
     mainboardId?: string,
     alternateIp?: string,
     extras?: {
+      /** Id a reutilizar (restauro de backup); se já existir, actualiza essa impressora. */
+      id?: string;
       kind?: Printer['kind'];
       sdcpId?: string;
       firmware?: Printer['firmware'];
     }
-  ) => void;
+  ) => string;
   removePrinter: (id: string) => void;
   reconnectAll: () => void;
   sendCommand: (printerId: string, command: SdcpCommand<unknown>) => void;
@@ -1133,13 +1140,49 @@ export const PrinterConnectionsProvider = ({
     mainboardId?: string,
     alternateIp?: string,
     extras?: {
+      id?: string;
       kind?: Printer['kind'];
       sdcpId?: string;
       firmware?: Printer['firmware'];
     }
-  ) => {
+  ): string => {
+    // A mesma impressora reconhece-se pelo id (restauro), pelo IP ou pelo
+    // mainboardId (id de hardware estável, sobrevive a mudanças de IP).
+    const jaExiste = printersRef.current.find(
+      p =>
+        (extras?.id !== undefined && p.id === extras.id) ||
+        p.ipAddress === ipAddress ||
+        (mainboardId !== undefined &&
+          p.mainboardId !== undefined &&
+          p.mainboardId === mainboardId)
+    );
+    if (jaExiste) {
+      log('printer already exists, updating', ipAddress);
+      const actualizada: Printer = {
+        ...jaExiste,
+        printerName,
+        ipAddress,
+        alternateIp: alternateIp?.trim() || undefined,
+        mainboardId: mainboardId ?? jaExiste.mainboardId,
+        kind: extras?.kind ?? jaExiste.kind ?? 'fdm',
+        firmware: extras?.firmware ?? jaExiste.firmware ?? 'sdcp',
+        sdcpId: extras?.sdcpId ?? jaExiste.sdcpId,
+      };
+      setPrinters(prevPrinters => {
+        const updated = prevPrinters.map(p =>
+          p.id === jaExiste.id ? actualizada : p
+        );
+        printersRef.current = updated;
+        return updated;
+      });
+      connectToPrinter(actualizada);
+      return jaExiste.id;
+    }
+
     const newPrinter: Printer = {
-      id: generateId(),
+      // No restauro reutiliza-se o id de origem: assim a fila, os filamentos
+      // e os registos importados continuam a apontar para esta impressora.
+      id: extras?.id ?? generateId(),
       printerName,
       ipAddress,
       alternateIp: alternateIp?.trim() || undefined,
@@ -1150,33 +1193,6 @@ export const PrinterConnectionsProvider = ({
       sdcpId: extras?.sdcpId,
     };
 
-    // Se o IP já existe, atualiza as definições em vez de descartar silenciosamente
-    const jaExiste = printersRef.current.find(p => p.ipAddress === ipAddress);
-    if (jaExiste) {
-      log('printer already exists, updating', ipAddress);
-      setPrinters(prevPrinters => {
-        const updated = prevPrinters.map(p =>
-          p.id === jaExiste.id
-            ? {
-                ...p,
-                printerName,
-                alternateIp: alternateIp?.trim() || undefined,
-                firmware: extras?.firmware ?? p.firmware ?? 'sdcp',
-              }
-            : p
-        );
-        printersRef.current = updated;
-        return updated;
-      });
-      connectToPrinter({
-        ...jaExiste,
-        printerName,
-        alternateIp: alternateIp?.trim() || undefined,
-        firmware: extras?.firmware ?? jaExiste.firmware ?? 'sdcp',
-      });
-      return;
-    }
-
     setPrinters(prevPrinters => {
       const updatedPrinters = [...prevPrinters, newPrinter];
       printersRef.current = updatedPrinters;
@@ -1184,6 +1200,7 @@ export const PrinterConnectionsProvider = ({
     });
 
     connectToPrinter(newPrinter);
+    return newPrinter.id;
   };
 
   const removePrinter = (id: string) => {

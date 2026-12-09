@@ -48,6 +48,7 @@ import {
   importarFicheiros,
   importarFilamentos,
   importarFila,
+  MapaIdsImpressoras,
 } from '../../utils/backup';
 import {
   carregarFicheiros,
@@ -509,10 +510,14 @@ export const SettingsScreen = () => {
       const ficheiros = await carregarFicheiros();
       const dados = montarBackup({
         impressoras: printers.map(p => ({
+          id: p.id,
           printerName: p.printerName,
           ipAddress: p.ipAddress,
           alternateIp: p.alternateIp,
           mainboardId: p.mainboardId,
+          kind: p.kind,
+          firmware: p.firmware,
+          sdcpId: p.sdcpId,
         })),
         preferencias: {
           statusIntervalMs,
@@ -530,7 +535,7 @@ export const SettingsScreen = () => {
       if (!permissao.granted) return;
       const ficheiro = await FileSystem.StorageAccessFramework.createFileAsync(
         permissao.directoryUri,
-        'cc-tool-backup',
+        'atalaia-backup',
         'application/json'
       );
       await FileSystem.writeAsStringAsync(
@@ -559,21 +564,34 @@ export const SettingsScreen = () => {
         Alert.alert(t('settings.backupTitulo'), t('settings.backupVazio'));
         return;
       }
+      // Mapa id de origem → id nesta instalação: sem ele, a fila, os
+      // filamentos e os registos importados ficam órfãos quando a impressora
+      // já existia aqui com outro id. Backups antigos não trazem id; nesses
+      // casos não há como saber a correspondência e mantém-se o comportamento
+      // anterior (impressora nova com os valores por defeito).
+      const mapaIds: MapaIdsImpressoras = {};
       dados.impressoras.forEach(p => {
-        addPrinter(p.printerName, p.ipAddress, p.mainboardId, p.alternateIp);
+        const idNovo = addPrinter(
+          p.printerName,
+          p.ipAddress,
+          p.mainboardId,
+          p.alternateIp,
+          { id: p.id, kind: p.kind, firmware: p.firmware, sdcpId: p.sdcpId }
+        );
+        if (p.id) mapaIds[p.id] = idNovo;
       });
       if (dados.filamentos) {
         const estado = await carregarEstado();
-        const { estado: fundido } = importarFilamentos(estado, dados);
+        const { estado: fundido } = importarFilamentos(estado, dados, mapaIds);
         await guardarEstado(fundido);
       }
       if (dados.fila) {
-        const { fila: fundida } = importarFila(fila, dados);
+        const { fila: fundida } = importarFila(fila, dados, mapaIds);
         substituirFila(fundida);
       }
       if (dados.ficheiros) {
         const registo = await carregarFicheiros();
-        const { estado: fundido } = importarFicheiros(registo, dados);
+        const { estado: fundido } = importarFicheiros(registo, dados, mapaIds);
         await gravarFicheiros(fundido);
       }
       const prefs = lerPreferenciasDeBackup(dados.preferencias);
