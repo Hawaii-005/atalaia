@@ -26,6 +26,7 @@ import {
   roloActivo,
 } from './filamentos/operacoes';
 import { filamentosDoCabecalho } from './gcodeCores';
+import { pedirLocal } from './httpLocal';
 
 /**
  * Inventário de consumíveis — fachada antiga sobre o armazenamento novo.
@@ -226,13 +227,12 @@ export const lerConsumoDoGcode = async (
   nome: string,
   timeoutMs = 9000
 ): Promise<ConsumoItem[] | null> => {
-  const controlador = new AbortController();
-  const alarme = setTimeout(() => controlador.abort(), timeoutMs);
   try {
     const limpo = nome.replace(/^\/?(local\/)?\/?/, '');
-    const resposta = await fetch(
+    const resposta = await pedirLocal(
       `http://${host}/local/${encodeURIComponent(limpo)}`,
-      { signal: controlador.signal }
+      {},
+      timeoutMs
     );
     if (!resposta.ok) return null;
     const texto = (await resposta.text()).slice(0, 400000);
@@ -265,8 +265,6 @@ export const lerConsumoDoGcode = async (
   } catch (erro) {
     log('consumo do gcode indisponível', erro);
     return null;
-  } finally {
-    clearTimeout(alarme);
   }
 };
 

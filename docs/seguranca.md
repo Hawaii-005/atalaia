@@ -14,27 +14,26 @@
 
 - **Estado**: `android/app/src/main/res/xml/network_security_config.xml` tem `base-config cleartextTrafficPermitted="true"` — HTTP permitido para **qualquer** host, público incluído. O `<domain-config>` que lá está não limita nada: a base já deixa passar tudo.
 - **Porque está assim**: as impressoras são faladas por IP privado com DHCP (o endereço muda). O Android não aceita intervalos CIDR no NSC e listar domínios não resolve IPs.
-- **Mitigação em vigor**: `src/utils/httpLocal.ts` (`pedirLocal`/`pedirJsonLocal`) é o único ponto de saída HTTP do fatiador e do AFC. Recusa hosts fora de 127/8, 10/8, 172.16/12, 192.168/16, 100.64/10 (Tailscale) e nomes `.local`/`.ts.net`, e recusa redireccionamentos para fora dessa rede (máx. 3 saltos).
+- **Mitigação em vigor**: `src/utils/httpLocal.ts` (`pedirLocal`/`pedirJsonLocal`) é o único ponto de saída HTTP por `fetch` da app — um teste de arquitetura (`tests/httpLocal.test.ts`) falha se outro ficheiro de `src/` chamar `fetch`. Recusa hosts fora de 127/8, 10/8, 172.16/12, 192.168/16, 100.64/10 (Tailscale) e nomes `.local`/`.ts.net`, e recusa redireccionamentos para fora dessa rede (máx. 3 saltos).
 - **Pendente de decisão (Bruno)**:
   1. deixar como está;
   2. `base-config` a `false` e whitelist de IPs — quebra com DHCP e obriga a reconfigurar quando a máquina muda de endereço;
-  3. manter cleartext e migrar **todas** as chamadas para `pedirLocal` (driver Moonraker, thumbnails, SDCP), ficando a fronteira garantida no código.
+  3. ~~manter cleartext e migrar **todas** as chamadas para `pedirLocal`~~ — feito para o `fetch` (ver abaixo); restam as superfícies que não são `fetch`.
 - Não alterar o `network_security_config` sem aprovação explícita.
 
-### Lacuna conhecida: chamadas fora do `pedirLocal` (2026-11-22)
+### Migração para o `pedirLocal` (2026-12-09)
 
-A garantia acima só cobre o AFC. Estas chamadas continuam a usar `fetch()` directo e **seguem redireccionamentos** (o `fetch` do React Native ignora `redirect: 'manual'` — é `whatwg-fetch` sobre o XHR nativo, e o OkHttp segue por omissão):
+O `fetch` do React Native ignora `redirect: 'manual'` (é `whatwg-fetch` sobre o XHR nativo, e o OkHttp segue por omissão), por isso migrar só em JS não chegava: o módulo nativo `HttpLocal` ganhou um pedido genérico (`pedir`: método, cabeçalhos, corpo de texto ou multipart com ficheiros em streaming, `instanceFollowRedirects = false`) e o salto é decidido em JS, que recusa destinos fora da rede privada. Migrados: AFC/fatiador, consola G-code, pré-visualização, camadas, upload de G-code (Moonraker e blocos SDCP), miniaturas/`ferramentasUsadas`, inventário e descoberta (`/server/info`). A resposta atravessa a ponte como texto; nenhum chamador precisava de binário.
 
-| Ficheiro | Uso |
-|---|---|
-| `src/components/ConsolaModal.tsx` | consola G-code (`/server/gcode_store`, `/printer/gcode/script`) |
-| `src/hooks/useGcodePreview.ts` | pré-visualização do G-code |
-| `src/screens/ficheiros/Camadas.tsx` | leitura de camadas do ficheiro |
-| `src/utils/gcodeUpload.ts` | upload de G-code |
-| `src/utils/miniatura.ts` | miniaturas |
-| `src/utils/inventario.ts` | inventário |
-| `src/utils/PrinterDiscovery.ts` | descoberta (`/server/info`) |
+### Lacunas conhecidas fora do `pedirLocal`
 
-**Ordem de migração:** `src/utils/gcodeUpload.ts` primeiro (faz parte do E5 — enviar para a impressora é a operação com mais consequência); os restantes ficam para depois.
+Estas superfícies não passam pela fronteira e **seguem redireccionamentos** do carregador subjacente. O host inicial é sempre o endereço configurado da impressora; o risco é um 302 desse host para fora da rede:
 
-Até serem migradas, um 302 vindo de um host privado pode levar o pedido para fora da rede. O caminho do AFC já não tem este problema: usa o módulo nativo `HttpLocal` (`instanceFollowRedirects = false`) e a decisão do salto é feita em JS, que recusa destinos fora da rede privada.
+| Superfície | Uso | Estado |
+|---|---|---|
+| `FileSystem.downloadAsync`/`createDownloadResumable` (`transferir.ts`, renomear em `FilesScreen`, snapshot em `notifications.ts`) | descargas binárias com progresso | host inicial validado com `hostPrivado`; redirect por fechar (exigiria descarga nativa própria) |
+| `Image`/`WebView` (câmara `:3031/video`, `:8080/stream`, miniaturas PNG) | vídeo e imagens servidas pela impressora | por fechar; não há como interpor o `pedirLocal` num stream |
+| WebSocket SDCP/Moonraker e MQTT da Saturn | estado e comandos | sem conceito de redirect HTTP; host é o configurado |
+| `Linking.openURL` (vídeo do histórico, GitHub) | abre no browser/sistema | fora da app por desenho |
+
+Fora do Android, o `pedirLocal` cai para `fetch` com `redirect: 'manual'` — caminho **por verificar** em aparelho real (a app é Android-first).

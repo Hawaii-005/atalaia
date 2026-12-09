@@ -16,6 +16,7 @@ import { useTheme } from '../contexts/ThemeContext';
 import { hexDe } from '../theme/temas';
 import { Printer } from '../types';
 import { t, useIdioma } from '../i18n';
+import { pedirLocal } from '../utils/httpLocal';
 
 interface LogItem {
   id: string;
@@ -57,7 +58,7 @@ export const ConsolaModal: React.FC<{
   const carregarHistorico = useCallback(async () => {
     if (!ip || !isMoonraker) return;
     try {
-      const res = await fetch(`http://${ip}/server/gcode_store?count=60`);
+      const res = await pedirLocal(`http://${ip}/server/gcode_store?count=60`);
       if (!res.ok) return;
       const data = await res.json();
       const itens: any[] = data?.result?.gcode_store ?? [];
@@ -107,11 +108,16 @@ export const ConsolaModal: React.FC<{
     if (!cmdTexto) setComando('');
 
     try {
-      await fetch(`http://${ip}/printer/gcode/script`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ script: txt }),
-      });
+      // Sem prazo: um script (BED_MESH_CALIBRATE…) pode demorar minutos.
+      await pedirLocal(
+        `http://${ip}/printer/gcode/script`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ script: txt }),
+        },
+        0
+      );
       setTimeout(carregarHistorico, 400);
     } catch (e: any) {
       setLogs(prev => [

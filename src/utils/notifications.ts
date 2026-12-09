@@ -4,6 +4,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
 import * as FileSystem from 'expo-file-system';
 import { t } from '../i18n';
+import { hostPrivado } from './httpLocal';
 
 /** Categorias dos avisos com botões, para parar/pausar sem abrir a app. */
 export const CATEGORIA_EM_CURSO = 'impressao-em-curso';
@@ -134,7 +135,7 @@ export const saveNotificationPrefs = async (prefs: NotificationPrefs) => {
 
 /** Vai buscar um fotograma à câmara, para anexar ao aviso (iOS). */
 const obterFotograma = async (ip?: string): Promise<string | null> => {
-  if (!ip) return null;
+  if (!ip || !hostPrivado(ip)) return null;
   try {
     const destino = `${FileSystem.cacheDirectory}fotograma_${Date.now()}.jpg`;
     const resposta = await FileSystem.downloadAsync(

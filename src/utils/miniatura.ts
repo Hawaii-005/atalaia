@@ -1,4 +1,5 @@
 import { log } from './log';
+import { pedirLocal } from './httpLocal';
 
 /**
  * Miniaturas de um .gcode.
@@ -64,9 +65,11 @@ const MAX_LEITURA = 400_000;
  * maior que o ficheiro — nesse caso o chamador repete sem Range).
  */
 const lerPrimeirosBytes = async (url: string, comRange: boolean) => {
-  const resposta = await fetch(url, {
-    headers: comRange ? { Range: 'bytes=0-262143' } : undefined,
-  });
+  const resposta = await pedirLocal(
+    url,
+    { headers: comRange ? { Range: 'bytes=0-262143' } : undefined },
+    15000
+  );
   if (resposta.status === 416) return { texto: '', estado: 416 };
   if (!resposta.ok) return { texto: '', estado: resposta.status };
   const tamanho = Number(resposta.headers.get('content-length') ?? 0);
@@ -197,9 +200,11 @@ export const ferramentasUsadas = async (
     // não o traz, lê os últimos 64 KiB pelo tamanho que o Cmd 258 já deu.
     if (!linha && tamanho && tamanho > 65536) {
       const inicio = tamanho - 65536;
-      const resposta = await fetch(url, {
-        headers: { Range: `bytes=${inicio}-${tamanho - 1}` },
-      });
+      const resposta = await pedirLocal(
+        url,
+        { headers: { Range: `bytes=${inicio}-${tamanho - 1}` } },
+        15000
+      );
       if (resposta.ok || resposta.status === 206) {
         texto = await resposta.text();
         linha = texto.match(/;\s*filament used \[g\]\s*=\s*(.+)/i);
