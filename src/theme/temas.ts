@@ -142,16 +142,12 @@ export const TEMAS: Record<TemaId, Tema> = {
   azulejo: construir('azulejo'),
 };
 
+/** Só os temas visíveis no selector de definições (v1). */
 export const ORDEM_TEMAS: TemaId[] = [
   'precisao',
   'precisaoNoite',
-  'oficina',
-  'ametista',
-  'esmeralda',
   'cobre',
   'citrino',
-  'quartzo',
-  'azulejo',
 ];
 export const TEMA_PREDEFINIDO: TemaId = temaPredefinido;
 

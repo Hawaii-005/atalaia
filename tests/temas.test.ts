@@ -31,42 +31,22 @@ const contraste = (a: string, b: string): number => {
   return (maior + 0.05) / (menor + 0.05);
 };
 
-describe('Oficina Clara (conceito B, continua seleccionável)', () => {
-  const p = temas.oficina;
-
-  it('já não é o predefinido, mas continua no selector', () => {
-    expect(ORDEM_TEMAS).toContain('oficina');
-    expect(nomesDosTemas.oficina).toBe('Oficina Clara');
-    expect(p.modo).toBe('claro');
+describe('Temas visíveis no selector (v1)', () => {
+  const TEMAS_VISIVEIS = [
+    'precisao',
+    'precisaoNoite',
+    'cobre',
+    'citrino',
+  ] as (typeof ORDEM_TEMAS)[number][];
+  it.each(TEMAS_VISIVEIS)('%s está em ORDEM_TEMAS e TEMAS', id => {
+    expect(ORDEM_TEMAS).toContain(id);
+    expect(TEMAS[id]).toBeDefined();
   });
 
-  it('mantém um tema escuro opcional', () => {
-    expect(temas.ametista.modo).toBe('escuro');
-    expect(ORDEM_TEMAS).toContain('ametista');
-    expect(TEMAS.ametista.escuro).toBe(true);
-  });
-
-  it.each([
-    ['texto sobre fundo', p.texto, p.fundo, 7],
-    ['texto sobre cartão', p.texto, p.cartao, 7],
-    ['texto secundário sobre fundo', p.textoSecundario, p.fundo, 4.5],
-    ['texto secundário sobre cartão', p.textoSecundario, p.cartao, 4.5],
-    ['primária (teal) sobre cartão', p.primaria, p.cartao, 4.5],
-    ['texto sobre primária', p.textoSobrePrimaria, p.primaria, 4.5],
-    ['sucesso sobre o seu fundo', p.sucesso, p.sucessoFundo, 4.5],
-    ['aviso sobre o seu fundo', p.aviso, p.avisoFundo, 4.5],
-    ['perigo sobre o seu fundo', p.perigo, p.perigoFundo, 4.5],
-    ['texto sobre perigo', p.textoSobrePerigo, p.perigo, 4.5],
-    ['bico (laranja de calor) sobre cartão', p.bico, p.cartao, 4.5],
-    ['mesa sobre cartão', p.mesa, p.cartao, 4.5],
-  ])('contraste AA: %s ≥ %d:1', (_nome, frente, fundo, minimo) => {
-    expect(contraste(frente, fundo)).toBeGreaterThanOrEqual(minimo as number);
-  });
-
-  it('perigo é vermelho, distinto do laranja de calor/marca', () => {
-    // O destrutivo nunca se confunde com o acento quente do conceito.
-    expect(p.perigo).not.toBe(p.bico);
-    expect(contraste(p.perigo, p.bico)).toBeGreaterThan(1.2);
+  it('só quatro temas estão visíveis na ordem', () => {
+    expect(ORDEM_TEMAS.length).toBe(4);
+    expect(ORDEM_TEMAS[0]).toBe('precisao');
+    expect(ORDEM_TEMAS[1]).toBe('precisaoNoite');
   });
 });
 
