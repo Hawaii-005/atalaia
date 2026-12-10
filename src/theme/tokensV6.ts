@@ -571,7 +571,7 @@ export const tamanho = {
   campo: { altura: 48 }, //          pesquisa, IP
   interruptor: { largura: 50, altura: 30, botao: 22 },
   slider: { trilho: 8, botao: 24 },
-  barraNav: { altura: 88, pilulaLargura: 64, pilulaAltura: 34, icone: 24 },
+  barraNav: { altura: 76, pilulaLargura: 64, pilulaAltura: 34, icone: 24 },
   cartaoTemperatura: { altura: 88, barra: 4 },
   cartaoImpressora: { altura: 100 }, // cartão no Início
   linhaLista: { altura: 64, miniatura: 44 },

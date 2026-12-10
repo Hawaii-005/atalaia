@@ -28,6 +28,7 @@ import PrinterIcon from '../components/icons/PrinterIcon';
 import { RailLateral } from '../components/RailLateral';
 import { BibliotecaScreen } from '../screens/BibliotecaScreen';
 import { DESTINOS } from './estrutura';
+import { tamanho } from '../theme/tokensV6';
 import { BarraImpressaoActiva } from '../components/BarraImpressaoActiva';
 import { useJanela } from '../theme/layout';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -108,7 +109,7 @@ const Abas = () => {
           // tem de os acomodar e ainda deixar o mesmo ar em cima e em baixo.
           paddingTop: 8,
           paddingBottom: 8 + insets.bottom,
-          height: 76 + insets.bottom,
+          height: tamanho.barraNav.altura + insets.bottom,
         },
       })}
     >

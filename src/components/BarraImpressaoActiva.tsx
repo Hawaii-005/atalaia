@@ -21,6 +21,7 @@ import {
   movimento,
   raio,
   sombraCartao,
+  tamanho,
   temas,
 } from '../theme/tokensV6';
 import { useJanela } from '../theme/layout';
@@ -155,7 +156,9 @@ export const BarraImpressaoActiva = () => {
         position: 'absolute',
         left: compacta ? 16 : 104,
         right: 16,
-        bottom: compacta ? 66 + insets.bottom + 10 : 16 + insets.bottom,
+        bottom: compacta
+          ? tamanho.barraNav.altura + insets.bottom + 8
+          : 16 + insets.bottom,
       }}
     >
       <View
