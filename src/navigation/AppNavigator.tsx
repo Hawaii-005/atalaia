@@ -30,7 +30,6 @@ import { BibliotecaScreen } from '../screens/BibliotecaScreen';
 import { DESTINOS } from './estrutura';
 import { BarraImpressaoActiva } from '../components/BarraImpressaoActiva';
 import { useJanela } from '../theme/layout';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../contexts/ThemeContext';
 import { hexDe } from '../theme/temas';
 import { t, useIdioma } from '../i18n';
@@ -51,10 +50,6 @@ const Root = createStackNavigator();
 const Abas = () => {
   useIdioma();
   const { tema } = useTheme();
-  // A altura fixa da barra tem de incluir a área do gesto: sem isto, num
-  // telemóvel com navegação por gestos (S25) as legendas ficam a 23 dp do
-  // fundo e a barra do sistema passa por cima.
-  const insets = useSafeAreaInsets();
 
   return (
     <Tab.Navigator
@@ -85,14 +80,16 @@ const Abas = () => {
         tabBarItemStyle: {
           borderRadius: 18,
           marginHorizontal: 4,
-          marginVertical: 4,
+          marginVertical: 6,
+          justifyContent: 'center',
         },
         tabBarInactiveTintColor: hexDe(tema.paleta.tintaSoft),
         tabBarLabelStyle: {
           fontSize: 12,
           fontWeight: '600',
           letterSpacing: 0.4,
-          marginTop: 2,
+          marginTop: 3,
+          marginBottom: 0,
         },
         headerShown: false,
         tabBarHideOnKeyboard: true,
@@ -101,9 +98,10 @@ const Abas = () => {
           backgroundColor: tema.paleta.barraMaterial,
           borderTopWidth: StyleSheet.hairlineWidth,
           borderTopColor: hexDe(tema.paleta.linha),
-          paddingBottom: 6 + insets.bottom,
-          paddingTop: 6,
-          height: 66 + insets.bottom,
+          // Altura e área do gesto ficam a cargo do navigator (insets). Fixar
+          // aqui a altura deixava o grupo ícone+legenda encostado ao fundo.
+          paddingTop: 0,
+          paddingBottom: 0,
         },
       })}
     >
