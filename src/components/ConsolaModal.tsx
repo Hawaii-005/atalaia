@@ -17,6 +17,7 @@ import { hexDe } from '../theme/temas';
 import { Printer } from '../types';
 import { t, useIdioma } from '../i18n';
 import { pedirLocal } from '../utils/httpLocal';
+import { limparMarcacao } from '../utils/consola';
 
 interface LogItem {
   id: string;
@@ -62,19 +63,20 @@ export const ConsolaModal: React.FC<{
       if (!res.ok) return;
       const data = await res.json();
       const itens: any[] = data?.result?.gcode_store ?? [];
-      const mapeados: LogItem[] = itens.map((item, idx) => ({
-        id: `${item.time}-${idx}`,
-        message: String(item.message || ''),
-        time: Number(item.time || Date.now() / 1000),
-        type:
-          item.type === 'command'
-            ? 'command'
-            : String(item.message || '')
-                  .toLowerCase()
-                  .includes('error')
-              ? 'error'
-              : 'response',
-      }));
+      const mapeados: LogItem[] = itens.map((item, idx) => {
+        const mensagem = limparMarcacao(String(item.message || ''));
+        return {
+          id: `${item.time}-${idx}`,
+          message: mensagem,
+          time: Number(item.time || Date.now() / 1000),
+          type:
+            item.type === 'command'
+              ? 'command'
+              : mensagem.toLowerCase().includes('error')
+                ? 'error'
+                : 'response',
+        };
+      });
       setLogs(mapeados);
     } catch {
       // rede em espera
