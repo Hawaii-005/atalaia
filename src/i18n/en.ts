@@ -950,6 +950,32 @@ const en = {
     'The profile has no build volume. You can slice, but check the dimensions before printing.',
   'fatiador.volume.dimensoesDesconhecidas':
     'The model could not be measured. Choose a valid STL.',
+  // ——— Precisão Laranja (fase 1): navegação
+  'nav.agora': 'Now',
+  'nav.maquinas': 'Machines',
+  'nav.biblioteca': 'Library',
+  'nav.ajustes': 'Settings',
+  'biblioteca.subtitulo': 'Files, queue and work record',
+  'biblioteca.trabalho': 'Prepare work',
+  'biblioteca.ficheirosDesc': 'Files on {nome}',
+  'biblioteca.semMaquina': 'No machine selected',
+  'biblioteca.filaDesc': 'Waiting and running jobs',
+  'biblioteca.fatiador': 'Slicer',
+  'biblioteca.fatiadorDesc': 'Prepare a model to print',
+  'biblioteca.registo': 'Record',
+  'biblioteca.historicoDesc': 'Finished and interrupted jobs',
+  'biblioteca.estatisticas': 'Statistics',
+  'biblioteca.estatisticasDesc': 'Times, success and timelapses',
+  'biblioteca.inventarioDesc': 'Spools, bottles and consumables',
+  'biblioteca.maquinas': 'Selected machine',
+  'biblioteca.detalhes': 'Machine details',
+  'biblioteca.resina': 'Resin printer',
+  'folha.titulo': 'Machine sheet',
+  'folha.painel': 'Panel',
+  'folha.consola': 'Console',
+  'mini.expandir': 'Expand print on {nome}, at {progresso}',
+  'mini.recolher': 'Collapse print on {nome}, at {progresso}',
+  'mini.abrirMaquina': 'Open machine',
 } as const satisfies Record<keyof typeof pt, string>;
 
 export default en;

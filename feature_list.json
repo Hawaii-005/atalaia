@@ -57,6 +57,16 @@
       ],
       "status": "passing",
       "evidence": "63 suites, 728 testes passaram (2 skipped) antes do rebase sobre o PR #37, incl. tests/temas.test.ts (contraste AA da paleta) e tests/barraImpressao.test.ts; tsc --noEmit limpo; ESLint 0 erros nos ficheiros alterados. Sem validação visual em aparelho."
+    },
+    {
+      "id": "feat-007",
+      "name": "Precisão Laranja fase 1 — estrutura e arquitectura de informação",
+      "description": "Navegação Agora/Máquinas/Biblioteca/Ajustes por tarefa, folha da máquina Painel/Câmara/Consola, mini-player expansível, componentes estruturais sobre tokens Oficina Clara; pele na fase 2",
+      "dependencies": [
+        "feat-006"
+      ],
+      "status": "passing",
+      "evidence": "64 suites, 755 testes passaram (2 skipped), incl. tests/estruturaNavegacao.test.ts (destinos, rotas legadas, nenhum ecrã órfão, acções do mini-player); tsc --noEmit limpo; ESLint 0 erros nos ficheiros alterados. Sem validação visual em aparelho."
     }
   ]
 }

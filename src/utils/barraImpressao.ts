@@ -25,7 +25,20 @@ export interface ImpressaoActiva {
   /** Temperaturas actuais; null na resina (não tem bico/mesa). */
   bico: number | null;
   mesa: number | null;
+  ficheiro: string;
+  camadaActual: number;
+  camadaTotal: number;
 }
+
+/** Acção principal do mini-player expandido, conforme o estado. */
+export type AccaoMiniPlayer = 'pausar' | 'retomar' | null;
+
+export const accaoMiniPlayer = (estado: EstadoTrabalho): AccaoMiniPlayer =>
+  estado === 'imprimindo' ? 'pausar' : estado === 'pausada' ? 'retomar' : null;
+
+/** Parar só faz sentido com trabalho a correr (e pede confirmação). */
+export const podeParar = (estado: EstadoTrabalho): boolean =>
+  estado === 'imprimindo' || estado === 'pausada' || estado === 'preparando';
 
 const PRIORIDADE: Partial<Record<EstadoTrabalho, number>> = {
   imprimindo: 3,
@@ -59,6 +72,9 @@ export const impressaoActiva = (
         printer.kind === 'resin'
           ? null
           : Math.round(printer.status?.TempOfHotbed ?? 0),
+      ficheiro: printer.status?.PrintInfo?.Filename ?? '',
+      camadaActual: printer.status?.PrintInfo?.CurrentLayer ?? 0,
+      camadaTotal: printer.status?.PrintInfo?.TotalLayer ?? 0,
     };
 
     if (

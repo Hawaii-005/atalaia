@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { usePrinterConnections } from '../contexts/PrinterConnectionsContext';
@@ -21,6 +21,8 @@ import { EstadoSection } from '../sections/EstadoSection';
 import { PainelSection } from '../sections/PainelSection';
 import { FilamentosScreen } from '../screens/FilamentosScreen';
 import { FilesScreen } from '../screens/FilesScreen';
+import { ConsolaModal } from '../components/ConsolaModal';
+import { Segmentado } from '../components/estrutura';
 
 const ETIQUETAS: Record<Secao, string> = {
   painel: 'secao.painel',
@@ -30,15 +32,22 @@ const ETIQUETAS: Record<Secao, string> = {
 };
 
 /**
- * Aba Impressora: uma pílula por máquina e um controlo segmentado com as
- * secções que aquela máquina tem. As secções são componentes, não stacks —
- * trocar de secção não empilha ecrãs nem perde o estado.
+ * Folha da máquina (Precisão Laranja): Painel é a vista de operar; Câmara e
+ * Consola são acções da folha, não secções persistentes. Estado e Filamentos
+ * ficam como vistas de apoio. Ficheiros saiu daqui — a casa é a Biblioteca;
+ * a vista embutida só aparece como aterragem de um G-code partilhado.
+ */
+
+/**
+ * Máquinas: seletor de máquina + folha da máquina seleccionada. As vistas
+ * são componentes, não stacks — trocar de vista não empilha ecrãs nem
+ * perde o estado.
  */
 export const PrinterTabScreen = ({ navigation }: any) => {
   useIdioma();
   const { tema } = useTheme();
   const paleta = tema.paleta;
-  const { printers, removePrinter, reconnectAll } = usePrinterConnections();
+  const { printers, removePrinter } = usePrinterConnections();
   const {
     maquina,
     secao,
@@ -48,9 +57,10 @@ export const PrinterTabScreen = ({ navigation }: any) => {
     definirPartilhado,
   } = useSelectedPrinter();
 
-  const secoes = secoesDaMaquina(maquina);
-  const ligada = maquina?.connectionStatus === 'connected';
-  const corDoPonto = ligada ? hexDe(paleta.ok) : hexDe(paleta.perigo);
+  const [consolaAberta, setConsolaAberta] = useState(false);
+  const secoes = secoesDaMaquina(maquina).filter(
+    s => s !== 'ficheiros' || partilhado !== null
+  );
 
   const corpo = () => {
     if (!maquina) {
@@ -128,7 +138,7 @@ export const PrinterTabScreen = ({ navigation }: any) => {
             color: hexDe(paleta.tinta),
           }}
         >
-          {t('aba.impressora')}
+          {t('nav.maquinas')}
         </Text>
         {maquina ? (
           <>
@@ -140,9 +150,9 @@ export const PrinterTabScreen = ({ navigation }: any) => {
               accessibilityLabel={t('editarIp.titulo')}
               hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
               style={{
-                width: 36,
-                height: 36,
-                borderRadius: 18,
+                width: 48,
+                height: 48,
+                borderRadius: 24,
                 backgroundColor: hexDe(paleta.cartao),
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -155,37 +165,19 @@ export const PrinterTabScreen = ({ navigation }: any) => {
               />
             </TouchableOpacity>
             <TouchableOpacity
-              onPress={() =>
-                Alert.alert(
-                  t('details.desassociar'),
-                  t('details.desassociarMsg', { nome: maquina.printerName }),
-                  [
-                    { text: t('comum.cancelar'), style: 'cancel' },
-                    {
-                      text: t('details.desassociar'),
-                      style: 'destructive',
-                      onPress: () => removePrinter(maquina.id),
-                    },
-                  ]
-                )
-              }
+              onPress={() => navigation.navigate('AddEditPrinter')}
               accessibilityRole="button"
-              accessibilityLabel={t('details.desassociar')}
-              hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+              accessibilityLabel={t('home.adicionarImpressora')}
               style={{
-                width: 36,
-                height: 36,
-                borderRadius: 18,
-                backgroundColor: hexDe(paleta.cartao),
+                width: 48,
+                height: 48,
+                borderRadius: 24,
+                backgroundColor: hexDe(paleta.acento),
                 alignItems: 'center',
                 justifyContent: 'center',
               }}
             >
-              <Ionicons
-                name="trash-outline"
-                size={16}
-                color={hexDe(paleta.perigo)}
-              />
+              <Ionicons name="add" size={22} color="#fff" />
             </TouchableOpacity>
           </>
         ) : null}
@@ -224,7 +216,7 @@ export const PrinterTabScreen = ({ navigation }: any) => {
               accessibilityRole="button"
               accessibilityState={{ selected: activa }}
               style={{
-                height: 44,
+                minHeight: 48,
                 paddingHorizontal: espaco.lg,
                 borderRadius: raioToken.chip,
                 flexDirection: 'row',
@@ -259,55 +251,68 @@ export const PrinterTabScreen = ({ navigation }: any) => {
         })}
       </ScrollView>
 
-      {secoes.length > 1 && (
-        <View
-          style={{
-            flexDirection: 'row',
-            marginHorizontal: espaco.lg,
-            padding: 3,
-            borderRadius: raioToken.chip,
-            backgroundColor: hexDe(paleta.cartao),
-            gap: 3,
+      {maquina ? (
+        <Segmentado
+          rotuloAcessibilidade={t('folha.titulo')}
+          activo={
+            secao === 'estado' ||
+            secao === 'filamentos' ||
+            secao === 'ficheiros'
+              ? secao
+              : 'painel'
+          }
+          aoMudar={(vista: string) => {
+            if (vista === 'camara') {
+              navigation.navigate('Camera', { printerId: maquina.id });
+            } else if (vista === 'consola') {
+              setConsolaAberta(true);
+            } else {
+              mudarSecao(vista as Secao);
+            }
           }}
-        >
-          {secoes.map(s => {
-            const activa = s === secao;
-            return (
-              <TouchableOpacity
-                key={s}
-                onPress={() => mudarSecao(s)}
-                accessibilityRole="button"
-                accessibilityState={{ selected: activa }}
-                style={{
-                  flex: 1,
-                  height: 40,
-                  borderRadius: raioToken.chip,
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  backgroundColor: activa
-                    ? hexDe(paleta.acento)
-                    : 'transparent',
-                }}
-              >
-                <Text
-                  numberOfLines={1}
-                  style={{
-                    fontSize: 12,
-                    fontWeight: activa ? '700' : '600',
-                    color: activa ? '#fff' : hexDe(paleta.tintaSoft),
-                  }}
-                >
-                  {t(ETIQUETAS[s] as any)}
-                </Text>
-              </TouchableOpacity>
-            );
-          })}
-        </View>
-      )}
+          segmentos={[
+            {
+              valor: 'painel',
+              rotulo: t('folha.painel'),
+              icone: 'speedometer-outline' as const,
+            },
+            {
+              valor: 'camara',
+              rotulo: t('comum.camara'),
+              icone: 'videocam-outline' as const,
+            },
+            ...(maquina.firmware === 'moonraker'
+              ? [
+                  {
+                    valor: 'consola',
+                    rotulo: t('folha.consola'),
+                    icone: 'terminal-outline' as const,
+                  },
+                ]
+              : []),
+            ...secoes
+              .filter(s => s !== 'painel')
+              .map(s => ({
+                valor: s,
+                rotulo: t(ETIQUETAS[s] as any),
+                icone: (s === 'filamentos'
+                  ? 'disc-outline'
+                  : s === 'ficheiros'
+                    ? 'folder-outline'
+                    : 'pulse-outline') as keyof typeof Ionicons.glyphMap,
+              })),
+          ]}
+        />
+      ) : null}
 
-      <View style={{ flex: 1, marginTop: secoes.length > 1 ? espaco.md : 0 }}>
+      <View style={{ flex: 1, marginTop: maquina ? espaco.md : 0 }}>
         {corpo()}
       </View>
+      <ConsolaModal
+        visivel={consolaAberta}
+        printer={maquina}
+        onFechar={() => setConsolaAberta(false)}
+      />
     </SafeAreaView>
   );
 };

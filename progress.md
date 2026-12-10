@@ -60,3 +60,30 @@
   cinzentas dos controlos). Câmara e consola continuam escuras por desenho.
 - Verificação: 63 suites, 728 testes passaram (2 skipped); tsc limpo;
   ESLint 0 erros nos ficheiros alterados. Falta validação visual em aparelho.
+
+## 2026-12-09 — Precisão Laranja, fase 1: estrutura (feat-007)
+
+- Bruno adoptou o conceito D (Apple × Prusa) como redesign completo em duas
+  fases, com liberdade total, e reforçou: reorientar toda a interface e a
+  ordem do aplicativo por tarefa do utilizador.
+- Navegação reorientada para 4 destinos por tarefa: **Agora** (monitorizar),
+  **Máquinas** (operar a máquina), **Biblioteca** (preparar trabalho e
+  registo), **Ajustes** (configurar). Rotas internas antigas mantidas para
+  deep links/partilha; mapa completo em `src/navigation/estrutura.ts`.
+- Duplicações eliminadas: atalhos e histórico recente saíram do Agora
+  (vivem na Biblioteca); ficheiros saiu das secções da máquina (casa única
+  na Biblioteca; vista embutida só como aterragem de G-code partilhado);
+  atalho da fila saiu do rail de tablet.
+- Folha da máquina: seletor + segmentado Painel/Câmara/Consola (Consola só
+  Moonraker), Estado/Filamentos como apoio; adicionar máquina é a acção
+  primária do cabeçalho e remover ficou no toque longo do seletor
+  (destrutiva afastada).
+- Mini-player expansível evolui a barra persistente: fechado estado/%/temps,
+  expandido miniatura, camada, ETA, pausar/retomar e parar afastado com
+  confirmação destrutiva.
+- Componentes estruturais novos (título grande, lista agrupada inset, ilha
+  de telemetria, pílula de estado, segmentado) sobre os tokens Oficina
+  Clara; a pele Precisão Laranja é a fase 2.
+- Verificação: 64 suites, 755 testes passaram (2 skipped), incl.
+  `tests/estruturaNavegacao.test.ts`; tsc limpo; ESLint 0 erros nos
+  ficheiros alterados. Sem validação visual em aparelho.
