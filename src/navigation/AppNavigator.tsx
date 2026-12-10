@@ -89,9 +89,12 @@ const Abas = () => {
         tabBarInactiveTintColor: hexDe(tema.paleta.tintaSoft),
         tabBarLabelStyle: {
           fontSize: 12,
+          lineHeight: 16,
           fontWeight: '600',
           letterSpacing: 0.4,
-          marginTop: 3,
+          // O tab bar reserva ~9 dp entre ícone e legenda; sem compensar, o
+          // grupo ícone+legenda transborda a pílula e encosta ao fundo.
+          marginTop: -5,
           marginBottom: 0,
         },
         headerShown: false,
