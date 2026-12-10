@@ -30,6 +30,7 @@ import { BibliotecaScreen } from '../screens/BibliotecaScreen';
 import { DESTINOS } from './estrutura';
 import { BarraImpressaoActiva } from '../components/BarraImpressaoActiva';
 import { useJanela } from '../theme/layout';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../contexts/ThemeContext';
 import { hexDe } from '../theme/temas';
 import { t, useIdioma } from '../i18n';
@@ -50,6 +51,8 @@ const Root = createStackNavigator();
 const Abas = () => {
   useIdioma();
   const { tema } = useTheme();
+  // Área do gesto: entra no padding e na altura, uma única vez.
+  const insets = useSafeAreaInsets();
 
   return (
     <Tab.Navigator
@@ -98,10 +101,11 @@ const Abas = () => {
           backgroundColor: tema.paleta.barraMaterial,
           borderTopWidth: StyleSheet.hairlineWidth,
           borderTopColor: hexDe(tema.paleta.linha),
-          // Altura e área do gesto ficam a cargo do navigator (insets). Fixar
-          // aqui a altura deixava o grupo ícone+legenda encostado ao fundo.
-          paddingTop: 0,
-          paddingBottom: 0,
+          // Folga simétrica: o grupo ícone+legenda precisa de ~42 dp; a altura
+          // tem de os acomodar e ainda deixar o mesmo ar em cima e em baixo.
+          paddingTop: 8,
+          paddingBottom: 8 + insets.bottom,
+          height: 76 + insets.bottom,
         },
       })}
     >
