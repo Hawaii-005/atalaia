@@ -1,12 +1,28 @@
-import React, { useState } from 'react';
-import { Alert, Image, Text, TouchableOpacity, View } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  AccessibilityInfo,
+  Alert,
+  Animated,
+  Image,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { usePrinterConnections } from '../contexts/PrinterConnectionsContext';
 import { useSelectedPrinter } from '../contexts/SelectedPrinterContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { hexDe } from '../theme/temas';
-import { fonteNumeros, raio, sombraCartao, temas } from '../theme/tokensV6';
+import {
+  duracaoMovimento,
+  fonteNumeros,
+  movimento,
+  raio,
+  sombraCartao,
+  temas,
+} from '../theme/tokensV6';
 import { useJanela } from '../theme/layout';
 import {
   accaoMiniPlayer,
@@ -42,6 +58,27 @@ export const BarraImpressaoActiva = () => {
   const { compacta } = useJanela();
   const insets = useSafeAreaInsets();
   const [expandido, setExpandido] = useState(false);
+  const [movimentoReduzido, setMovimentoReduzido] = useState(false);
+  const opacidadeExpandido = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    AccessibilityInfo.isReduceMotionEnabled()
+      .then(setMovimentoReduzido)
+      .catch(() => {});
+    const sub = AccessibilityInfo.addEventListener(
+      'reduceMotionChanged',
+      setMovimentoReduzido
+    );
+    return () => sub?.remove();
+  }, []);
+
+  useEffect(() => {
+    Animated.timing(opacidadeExpandido, {
+      toValue: expandido ? 1 : 0,
+      duration: duracaoMovimento(movimento.miniPlayer, movimentoReduzido),
+      useNativeDriver: true,
+    }).start();
+  }, [expandido, movimentoReduzido, opacidadeExpandido]);
   const [miniaturaFalhou, setMiniaturaFalhou] = useState(false);
 
   const activa = impressaoActiva(printers);
@@ -124,9 +161,10 @@ export const BarraImpressaoActiva = () => {
       <View
         style={{
           borderRadius: raio.cartao,
-          borderWidth: 1,
+          borderWidth: StyleSheet.hairlineWidth,
           borderColor: hexDe(paleta.linha),
-          backgroundColor: hexDe(paleta.cartao),
+          // Material translúcido sobre o conteúdo (fallback sem blur).
+          backgroundColor: paleta.barraMaterial,
           paddingHorizontal: 16,
           paddingVertical: 10,
           ...sombraCartao(temas[tema.id]),
@@ -233,7 +271,7 @@ export const BarraImpressaoActiva = () => {
         </TouchableOpacity>
 
         {expandido ? (
-          <View style={{ marginTop: 12 }}>
+          <Animated.View style={{ marginTop: 12, opacity: opacidadeExpandido }}>
             <View style={{ flexDirection: 'row', gap: 12 }}>
               {miniatura ? (
                 <Image
@@ -319,10 +357,14 @@ export const BarraImpressaoActiva = () => {
                 <Ionicons
                   name={accao === 'pausar' ? 'pause' : 'play'}
                   size={18}
-                  color="#fff"
+                  color={temas[tema.id].textoSobrePrimaria}
                 />
                 <Text
-                  style={{ fontSize: 15, fontWeight: '800', color: '#fff' }}
+                  style={{
+                    fontSize: 15,
+                    fontWeight: '800',
+                    color: temas[tema.id].textoSobrePrimaria,
+                  }}
                 >
                   {t(accao === 'pausar' ? 'comum.pausar' : 'comum.retomar')}
                 </Text>
@@ -356,7 +398,7 @@ export const BarraImpressaoActiva = () => {
                 </Text>
               </TouchableOpacity>
             ) : null}
-          </View>
+          </Animated.View>
         ) : null}
       </View>
     </View>

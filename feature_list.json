@@ -67,6 +67,16 @@
       ],
       "status": "passing",
       "evidence": "64 suites, 755 testes passaram (2 skipped), incl. tests/estruturaNavegacao.test.ts (destinos, rotas legadas, nenhum ecrã órfão, acções do mini-player); tsc --noEmit limpo; ESLint 0 erros nos ficheiros alterados. Sem validação visual em aparelho."
+    },
+    {
+      "id": "feat-008",
+      "name": "Precisão Laranja fase 2 — pele Apple × Prusa",
+      "description": "Superfícies claras agrupadas + ilhas escuras de telemetria, laranja técnico como acento, Precisão Laranja predefinida e Precisão Noite opcional, material translúcido, movimento com redução respeitada",
+      "dependencies": [
+        "feat-007"
+      ],
+      "status": "passing",
+      "evidence": "64 suites, 783 testes passaram (2 skipped), incl. contraste AA das paletas clara/noite e ilhas em tests/temas.test.ts; tsc --noEmit limpo; ESLint 0 erros nos ficheiros alterados (warnings pré-existentes). Sem validação visual em aparelho."
     }
   ]
 }

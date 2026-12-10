@@ -10,6 +10,8 @@ import type { EstadoTrabalho } from '../types';
 // ───────────────────────── Paleta ─────────────────────────
 
 export type NomeTema =
+  | 'precisao'
+  | 'precisaoNoite'
   | 'oficina'
   | 'ametista'
   | 'esmeralda'
@@ -46,6 +48,16 @@ export interface Paleta {
   bico: string;
   mesa: string;
   camara: string;
+  // Precisão Laranja: acento gráfico (vivo) vs texto (escurecido p/ AA)
+  primariaTexto: string; //    laranja legível como texto sobre superfícies
+  acentoGrafico: string; //    laranja técnico vivo (gráficos, ilhas, anéis)
+  // Ilhas escuras de telemetria (Prusa) dentro das superfícies (Apple)
+  ilha: string;
+  ilhaAlt: string;
+  ilhaTexto: string;
+  ilhaTextoSecundario: string;
+  ilhaContorno: string;
+  barraMaterial: string; //    material translúcido (barra/mini-player)
   // Câmara e sobreposições
   sobreposicao: string; //     escurecimento por trás de diálogos
   cameraTopo: string; //       gradiente de substituição quando não há imagem
@@ -90,6 +102,14 @@ const oficinaClara: Paleta = {
   bico: '#C2410C',
   mesa: '#0F766E',
   camara: '#166534',
+  primariaTexto: '#B84A06',
+  acentoGrafico: '#E85D04',
+  ilha: '#1D1A16',
+  ilhaAlt: '#2A251F',
+  ilhaTexto: '#F7F3EC',
+  ilhaTextoSecundario: '#C9BFA9',
+  ilhaContorno: '#3A332A',
+  barraMaterial: 'rgba(255,253,248,0.86)',
   sobreposicao: 'rgba(43,33,20,0.48)',
   cameraTopo: '#E9DFCC',
   cameraBase: '#C9B998',
@@ -118,6 +138,14 @@ const meiaNoite: Paleta = {
   bico: '#FBBF24',
   mesa: '#8B7CF6',
   camara: '#34D399',
+  primariaTexto: '#A99BFF',
+  acentoGrafico: '#8B7CF6',
+  ilha: '#0D1424',
+  ilhaAlt: '#1A2540',
+  ilhaTexto: '#F2F6FF',
+  ilhaTextoSecundario: '#93A1BE',
+  ilhaContorno: '#26345E',
+  barraMaterial: 'rgba(8,14,26,0.86)',
   sobreposicao: 'rgba(2,5,12,0.70)',
   cameraTopo: '#0D1424',
   cameraBase: '#05080F',
@@ -146,6 +174,14 @@ const esmeralda: Paleta = {
   bico: '#FBBF24',
   mesa: '#34D399',
   camara: '#A3E635',
+  primariaTexto: '#34D399',
+  acentoGrafico: '#34D399',
+  ilha: '#101F18',
+  ilhaAlt: '#1E3329',
+  ilhaTexto: '#FFFFFF',
+  ilhaTextoSecundario: '#9CB3A8',
+  ilhaContorno: '#2A4438',
+  barraMaterial: 'rgba(12,23,18,0.86)',
   sobreposicao: 'rgba(0,0,0,0.62)',
   cameraTopo: '#1B2B24',
   cameraBase: '#4F5F45',
@@ -174,6 +210,14 @@ const cobre: Paleta = {
   bico: '#FDBA74',
   mesa: '#F97316',
   camara: '#4ADE80',
+  primariaTexto: '#FDBA74',
+  acentoGrafico: '#F97316',
+  ilha: '#1E1512',
+  ilhaAlt: '#2F211C',
+  ilhaTexto: '#FFF6F0',
+  ilhaTextoSecundario: '#B9A196',
+  ilhaContorno: '#40302A',
+  barraMaterial: 'rgba(21,15,13,0.86)',
   sobreposicao: 'rgba(0,0,0,0.62)',
   cameraTopo: '#2A211D',
   cameraBase: '#6B5344',
@@ -203,6 +247,14 @@ const citrino: Paleta = {
   bico: '#FB923C',
   mesa: '#A3E635',
   camara: '#FB923C',
+  primariaTexto: '#A3E635',
+  acentoGrafico: '#A3E635',
+  ilha: '#182114',
+  ilhaAlt: '#26331F',
+  ilhaTexto: '#F7FFF0',
+  ilhaTextoSecundario: '#A8B79B',
+  ilhaContorno: '#35452A',
+  barraMaterial: 'rgba(16,22,16,0.86)',
   sobreposicao: 'rgba(0,0,0,0.62)',
   cameraTopo: '#222B1B',
   cameraBase: '#5F6540',
@@ -232,6 +284,14 @@ const quartzo: Paleta = {
   bico: '#B45309',
   mesa: '#7C3AED',
   camara: '#15803D',
+  primariaTexto: '#7C3AED',
+  acentoGrafico: '#7C3AED',
+  ilha: '#211B38',
+  ilhaAlt: '#2E2750',
+  ilhaTexto: '#F6F4FB',
+  ilhaTextoSecundario: '#B9B2D4',
+  ilhaContorno: '#3D3560',
+  barraMaterial: 'rgba(255,255,255,0.86)',
   sobreposicao: 'rgba(18,14,40,0.45)',
   cameraTopo: '#CFCADD',
   cameraBase: '#A9A2BA',
@@ -261,12 +321,102 @@ const azulejo: Paleta = {
   bico: '#B45309',
   mesa: '#2563EB',
   camara: '#15803D',
+  primariaTexto: '#2563EB',
+  acentoGrafico: '#2563EB',
+  ilha: '#16263E',
+  ilhaAlt: '#21365A',
+  ilhaTexto: '#F2F6FB',
+  ilhaTextoSecundario: '#A9BCD4',
+  ilhaContorno: '#2E4A73',
+  barraMaterial: 'rgba(255,255,255,0.86)',
   sobreposicao: 'rgba(12,24,44,0.45)',
   cameraTopo: '#C9D6E6',
   cameraBase: '#A2B0C2',
 };
 
+/**
+ * «Precisão Laranja» — conceito D (Apple × Prusa), predefinido desde a
+ * fase 2: superfícies claras agrupadas estilo Apple (fundo #F2F2F7, cartões
+ * brancos inset, separadores hairline) com ilhas escuras de telemetria
+ * estilo Prusa e laranja técnico próprio (#F26B1D gráfico; #B84A06 quando
+ * é texto, para AA). Vermelho continua só para perigo/parar.
+ */
+const precisaoLaranja: Paleta = {
+  modo: 'claro',
+  fundo: '#F2F2F7',
+  cartao: '#FFFFFF',
+  cartaoAlt: '#EDEDF2',
+  trilha: '#E3E3EA',
+  contorno: '#D9D9E0',
+  barraNav: '#F9F9FB',
+  pilulaNav: '#FFE8D6',
+  texto: '#1C1C1E',
+  textoSecundario: '#5F5F66',
+  primaria: '#C75009',
+  textoSobrePrimaria: '#FFFFFF',
+  sucesso: '#177245',
+  sucessoFundo: '#DDF2E4',
+  aviso: '#92580A',
+  avisoFundo: '#FCEFD2',
+  perigo: '#C81E1E',
+  perigoFundo: '#FDE3E3',
+  textoSobrePerigo: '#FFFFFF',
+  bico: '#B84A06',
+  mesa: '#38618C',
+  camara: '#177245',
+  primariaTexto: '#B84A06',
+  acentoGrafico: '#F26B1D',
+  ilha: '#111114',
+  ilhaAlt: '#1C1C21',
+  ilhaTexto: '#F5F5F7',
+  ilhaTextoSecundario: '#A7A7B3',
+  ilhaContorno: '#2C2C33',
+  barraMaterial: 'rgba(249,249,251,0.82)',
+  sobreposicao: 'rgba(20,20,24,0.45)',
+  cameraTopo: '#232329',
+  cameraBase: '#111114',
+};
+
+/** Variante nocturna: superfícies escurecem, as ilhas ficam, o laranja fica. */
+const precisaoNoite: Paleta = {
+  modo: 'escuro',
+  fundo: '#0B0B0E',
+  cartao: '#1C1C1E',
+  cartaoAlt: '#2C2C2E',
+  trilha: '#38383C',
+  contorno: '#38383C',
+  barraNav: '#161618',
+  pilulaNav: '#3A2415',
+  texto: '#F5F5F7',
+  textoSecundario: '#A7A7B3',
+  primaria: '#FF7A29',
+  textoSobrePrimaria: '#1A0E02',
+  sucesso: '#4ADE80',
+  sucessoFundo: '#123524',
+  aviso: '#FBBF24',
+  avisoFundo: '#3A2C0C',
+  perigo: '#F87171',
+  perigoFundo: '#3D1717',
+  textoSobrePerigo: '#2B0B0B',
+  bico: '#FF9A52',
+  mesa: '#7FB2E5',
+  camara: '#4ADE80',
+  primariaTexto: '#FF9A52',
+  acentoGrafico: '#FF8A3D',
+  ilha: '#17171B',
+  ilhaAlt: '#222228',
+  ilhaTexto: '#F5F5F7',
+  ilhaTextoSecundario: '#A7A7B3',
+  ilhaContorno: '#2E2E36',
+  barraMaterial: 'rgba(22,22,24,0.82)',
+  sobreposicao: 'rgba(0,0,0,0.65)',
+  cameraTopo: '#232329',
+  cameraBase: '#111114',
+};
+
 export const temas: Record<NomeTema, Paleta> = {
+  precisao: precisaoLaranja,
+  precisaoNoite,
   oficina: oficinaClara,
   ametista: meiaNoite,
   esmeralda,
@@ -275,9 +425,11 @@ export const temas: Record<NomeTema, Paleta> = {
   quartzo,
   azulejo,
 };
-export const temaPredefinido: NomeTema = 'oficina';
+export const temaPredefinido: NomeTema = 'precisao';
 
 export const nomesDosTemas: Record<NomeTema, string> = {
+  precisao: 'Precisão Laranja',
+  precisaoNoite: 'Precisão Noite',
   oficina: 'Oficina Clara',
   ametista: 'Meia-noite',
   esmeralda: 'Esmeralda',
@@ -288,7 +440,7 @@ export const nomesDosTemas: Record<NomeTema, string> = {
 };
 
 export const obterPaleta = (nome: NomeTema | undefined): Paleta =>
-  temas[nome ?? temaPredefinido] ?? oficinaClara;
+  temas[nome ?? temaPredefinido] ?? precisaoLaranja;
 
 // ───────────────────────── Forma e espaço ─────────────────────────
 
@@ -324,10 +476,10 @@ export const contornoLargura = { fino: 1, normal: 1.5, forte: 2 } as const;
 export const sombraCartao = (p: Paleta) =>
   p.modo === 'claro'
     ? {
-        shadowColor: '#8A6D3B',
+        shadowColor: '#1C1C1E',
         shadowOffset: { width: 0, height: 6 },
-        shadowOpacity: 0.14,
-        shadowRadius: 16,
+        shadowOpacity: 0.08,
+        shadowRadius: 20,
         elevation: 3,
       }
     : {
@@ -362,14 +514,31 @@ export const fonteNumeros: string = (Platform.select({
 export interface EstiloTexto {
   fontSize: number;
   lineHeight: number;
-  fontWeight: '400' | '500' | '600' | '700';
+  fontWeight: '400' | '500' | '600' | '700' | '800';
+  letterSpacing?: number;
 }
 
 /** Mínimo absoluto: 12 sp. */
 export const texto: Record<string, EstiloTexto> = {
-  tituloEcra: { fontSize: 28, lineHeight: 34, fontWeight: '700' }, //  «Início», «Definições»
+  tituloGrande: {
+    fontSize: 34,
+    lineHeight: 40,
+    fontWeight: '800',
+    letterSpacing: -0.5,
+  },
+  tituloEcra: {
+    fontSize: 28,
+    lineHeight: 34,
+    fontWeight: '700',
+    letterSpacing: -0.3,
+  }, //  «Início», «Definições»
   tituloBarra: { fontSize: 22, lineHeight: 28, fontWeight: '700' }, // título de ecrã interno
-  secao: { fontSize: 18, lineHeight: 24, fontWeight: '700' }, //       «Histórico recente»
+  secao: {
+    fontSize: 18,
+    lineHeight: 24,
+    fontWeight: '700',
+    letterSpacing: -0.2,
+  }, //       «Histórico recente»
   tituloCartao: { fontSize: 17, lineHeight: 22, fontWeight: '700' }, // «Mover eixos», nome da impressora
   corpo: { fontSize: 15, lineHeight: 22, fontWeight: '400' },
   corpoForte: { fontSize: 15, lineHeight: 22, fontWeight: '600' },
@@ -377,7 +546,12 @@ export const texto: Record<string, EstiloTexto> = {
   legenda: { fontSize: 13, lineHeight: 18, fontWeight: '400' },
   legendaForte: { fontSize: 13, lineHeight: 18, fontWeight: '700' },
   micro: { fontSize: 12, lineHeight: 16, fontWeight: '400' }, //       rótulos de barra e chips
-  microForte: { fontSize: 12, lineHeight: 16, fontWeight: '700' },
+  microForte: {
+    fontSize: 12,
+    lineHeight: 16,
+    fontWeight: '700',
+    letterSpacing: 0.6,
+  },
   valorTemperatura: { fontSize: 25, lineHeight: 30, fontWeight: '700' },
   percentagemGrande: { fontSize: 32, lineHeight: 38, fontWeight: '700' },
   percentagemAnel: { fontSize: 28, lineHeight: 32, fontWeight: '700' },
@@ -429,8 +603,13 @@ export const tracoDoAnel = (
 export const movimento = {
   rapido: 150, //   toque, interruptor
   normal: 250, //   troca de secção, painel inferior
+  miniPlayer: 280, // expandir/recolher o mini-player
   anelProgresso: 400,
 } as const;
+
+/** Duração efectiva: 0 quando o utilizador pede movimento reduzido. */
+export const duracaoMovimento = (base: number, reduzido: boolean): number =>
+  reduzido ? 0 : base;
 
 export const opacidade = { desactivado: 0.4, pressionado: 0.85 } as const;
 

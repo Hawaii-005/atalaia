@@ -1,5 +1,5 @@
 import React from 'react';
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createStackNavigator } from '@react-navigation/stack';
 import { createDrawerNavigator } from '@react-navigation/drawer';
@@ -97,8 +97,9 @@ const Abas = () => {
         headerShown: false,
         tabBarHideOnKeyboard: true,
         tabBarStyle: {
-          backgroundColor: hexDe(tema.paleta.cartao),
-          borderTopWidth: 1,
+          // Material translúcido estilo Apple (sem blur nativo: RN-safe).
+          backgroundColor: tema.paleta.barraMaterial,
+          borderTopWidth: StyleSheet.hairlineWidth,
           borderTopColor: hexDe(tema.paleta.linha),
           paddingBottom: 6 + insets.bottom,
           paddingTop: 6,
@@ -142,7 +143,7 @@ const ShellLargo = () => {
         drawerType: 'permanent',
         drawerStyle: {
           width: 88,
-          backgroundColor: hexDe(tema.paleta.cartao),
+          backgroundColor: tema.paleta.barraMaterial,
         },
       }}
     >

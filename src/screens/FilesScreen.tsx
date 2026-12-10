@@ -292,7 +292,7 @@ const FileRow = ({
           borderRadius: 10,
           borderWidth: 1,
           borderColor: hexDe(tema.paleta.linha),
-          backgroundColor: '#070A10',
+          backgroundColor: hexDe(tema.paleta.ilha),
           alignItems: 'center',
           justifyContent: 'center',
           overflow: 'hidden',
