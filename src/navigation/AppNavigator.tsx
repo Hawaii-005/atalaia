@@ -29,7 +29,6 @@ import { RailLateral } from '../components/RailLateral';
 import { BibliotecaScreen } from '../screens/BibliotecaScreen';
 import { DESTINOS } from './estrutura';
 import { tamanho } from '../theme/tokensV6';
-import { BarraImpressaoActiva } from '../components/BarraImpressaoActiva';
 import { useJanela } from '../theme/layout';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../contexts/ThemeContext';
@@ -165,11 +164,7 @@ const Conteudo = () => {
   const { compacta } = useJanela();
   useConsumoFilamento();
   return (
-    <View style={{ flex: 1 }}>
-      {compacta ? <Abas /> : <ShellLargo />}
-      {/* Progresso sempre à vista, seja qual for a aba. */}
-      <BarraImpressaoActiva />
-    </View>
+    <View style={{ flex: 1 }}>{compacta ? <Abas /> : <ShellLargo />}</View>
   );
 };
 

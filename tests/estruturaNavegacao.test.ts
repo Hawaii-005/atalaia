@@ -4,7 +4,6 @@ import {
   VISTAS_FOLHA,
   destinoDaRota,
 } from '../src/navigation/estrutura';
-import { accaoMiniPlayer, podeParar } from '../src/utils/barraImpressao';
 
 describe('estrutura de navegação (Precisão Laranja, fase 1)', () => {
   it('quatro destinos na ordem Agora/Máquinas/Biblioteca/Ajustes', () => {
@@ -50,22 +49,5 @@ describe('estrutura de navegação (Precisão Laranja, fase 1)', () => {
       'camara',
       'consola',
     ]);
-  });
-});
-
-describe('mini-player: acções por estado', () => {
-  it('a imprimir pausa; em pausa retoma; a preparar não tem acção principal', () => {
-    expect(accaoMiniPlayer('imprimindo')).toBe('pausar');
-    expect(accaoMiniPlayer('pausada')).toBe('retomar');
-    expect(accaoMiniPlayer('preparando')).toBeNull();
-    expect(accaoMiniPlayer('pronta')).toBeNull();
-  });
-
-  it('parar só com trabalho a correr', () => {
-    expect(podeParar('imprimindo')).toBe(true);
-    expect(podeParar('pausada')).toBe(true);
-    expect(podeParar('preparando')).toBe(true);
-    expect(podeParar('pronta')).toBe(false);
-    expect(podeParar('terminada')).toBe(false);
   });
 });
