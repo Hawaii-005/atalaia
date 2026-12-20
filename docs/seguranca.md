@@ -23,7 +23,7 @@
 
 ### Migração para o `pedirLocal` (2026-12-09)
 
-O `fetch` do React Native ignora `redirect: 'manual'` (é `whatwg-fetch` sobre o XHR nativo, e o OkHttp segue por omissão), por isso migrar só em JS não chegava: o módulo nativo `HttpLocal` ganhou um pedido genérico (`pedir`: método, cabeçalhos, corpo de texto ou multipart com ficheiros em streaming, `instanceFollowRedirects = false`) e o salto é decidido em JS, que recusa destinos fora da rede privada. Migrados: AFC/fatiador, consola G-code, pré-visualização, camadas, upload de G-code (Moonraker e blocos SDCP), miniaturas/`ferramentasUsadas`, inventário e descoberta (`/server/info`). A resposta atravessa a ponte como texto; nenhum chamador precisava de binário.
+O `fetch` do React Native ignora `redirect: 'manual'` (é `whatwg-fetch` sobre o XHR nativo, e o OkHttp segue por omissão), por isso migrar só em JS não chegava: o módulo nativo `HttpLocal` ganhou um pedido genérico (`pedir`: método, cabeçalhos, corpo de texto ou multipart com ficheiros em streaming, `instanceFollowRedirects = false`) e o salto é decidido em JS, que recusa destinos fora da rede privada. Migrados: AFC, consola G-code, pré-visualização, camadas, upload de G-code (Moonraker e blocos SDCP), miniaturas/`ferramentasUsadas`, inventário e descoberta (`/server/info`). A resposta atravessa a ponte como texto; nenhum chamador precisava de binário.
 
 ### Lacunas conhecidas fora do `pedirLocal`
 
