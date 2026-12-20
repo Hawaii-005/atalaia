@@ -750,8 +750,6 @@ const nl = {
   'biblioteca.ficheirosDesc': 'Bestanden op {nome}',
   'biblioteca.semMaquina': 'Geen machine geselecteerd',
   'biblioteca.filaDesc': 'Wachtende en lopende taken',
-  'biblioteca.fatiador': 'Slicer',
-  'biblioteca.fatiadorDesc': 'Model voorbereiden om te printen',
   'biblioteca.registo': 'Logboek',
   'biblioteca.historicoDesc': 'Voltooide en onderbroken taken',
   'biblioteca.estatisticas': 'Statistieken',

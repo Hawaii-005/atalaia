@@ -734,8 +734,6 @@ const pl = {
   'biblioteca.ficheirosDesc': 'Pliki na {nome}',
   'biblioteca.semMaquina': 'Nie wybrano maszyny',
   'biblioteca.filaDesc': 'Oczekujące i bieżące zadania',
-  'biblioteca.fatiador': 'Slicer',
-  'biblioteca.fatiadorDesc': 'Przygotuj model do druku',
   'biblioteca.registo': 'Rejestr',
   'biblioteca.historicoDesc': 'Zakończone i przerwane zadania',
   'biblioteca.estatisticas': 'Statystyki',

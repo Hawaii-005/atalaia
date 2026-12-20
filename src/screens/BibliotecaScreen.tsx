@@ -6,12 +6,11 @@ import { useSelectedPrinter } from '../contexts/SelectedPrinterContext';
 import { hexDe } from '../theme/temas';
 import { espaco } from '../theme/tokensV6';
 import { t, useIdioma } from '../i18n';
-import { fatiadorDisponivel } from '../utils/fatiador/ponte';
 import { ListaAgrupada, TituloGrande } from '../components/estrutura';
 
 /**
  * Biblioteca (Precisão Laranja, fase 1): a casa do trabalho guardado —
- * ficheiros, fila, histórico, estatísticas, inventário e fatiador — em
+ * ficheiros, fila, histórico, estatísticas e inventário — em
  * listas agrupadas. Cada linha abre o ecrã que já existia; nada muda de
  * comportamento, só de casa.
  */
@@ -56,17 +55,6 @@ export const BibliotecaScreen = ({ navigation }: any) => {
               descricao: t('biblioteca.filaDesc'),
               aoTocar: () => navigation.navigate('Fila'),
             },
-            ...(fatiadorDisponivel()
-              ? [
-                  {
-                    chave: 'fatiador',
-                    icone: 'layers-outline' as const,
-                    titulo: t('biblioteca.fatiador'),
-                    descricao: t('biblioteca.fatiadorDesc'),
-                    aoTocar: () => navigation.navigate('Fatiador'),
-                  },
-                ]
-              : []),
           ]}
         />
         <ListaAgrupada

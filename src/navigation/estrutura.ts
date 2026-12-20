@@ -86,7 +86,6 @@ export const CASA_DOS_ECRAS: Record<string, Destino | 'transversal'> = {
   History: 'biblioteca',
   Stats: 'biblioteca',
   Inventario: 'biblioteca',
-  Fatiador: 'biblioteca',
   // Ajustes — definições e as suas seis secções
   Settings: 'ajustes',
   'Settings.Impressoras': 'ajustes',

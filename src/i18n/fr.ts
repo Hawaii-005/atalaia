@@ -752,8 +752,6 @@ const fr = {
   'biblioteca.ficheirosDesc': 'Fichiers sur {nome}',
   'biblioteca.semMaquina': 'Aucune machine sélectionnée',
   'biblioteca.filaDesc': 'Travaux en attente et en cours',
-  'biblioteca.fatiador': 'Trancheur',
-  'biblioteca.fatiadorDesc': 'Préparer un modèle à imprimer',
   'biblioteca.registo': 'Historique',
   'biblioteca.historicoDesc': 'Travaux terminés et interrompus',
   'biblioteca.estatisticas': 'Statistiques',

@@ -752,8 +752,6 @@ const de = {
   'biblioteca.ficheirosDesc': 'Dateien auf {nome}',
   'biblioteca.semMaquina': 'Keine Maschine ausgewählt',
   'biblioteca.filaDesc': 'Wartende und laufende Aufträge',
-  'biblioteca.fatiador': 'Slicer',
-  'biblioteca.fatiadorDesc': 'Modell zum Drucken vorbereiten',
   'biblioteca.registo': 'Verlauf',
   'biblioteca.historicoDesc': 'Fertige und abgebrochene Aufträge',
   'biblioteca.estatisticas': 'Statistiken',

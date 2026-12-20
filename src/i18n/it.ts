@@ -747,8 +747,6 @@ const it = {
   'biblioteca.ficheirosDesc': 'File su {nome}',
   'biblioteca.semMaquina': 'Nessuna macchina selezionata',
   'biblioteca.filaDesc': 'Lavori in attesa e in corso',
-  'biblioteca.fatiador': 'Slicer',
-  'biblioteca.fatiadorDesc': 'Prepara un modello da stampare',
   'biblioteca.registo': 'Registro',
   'biblioteca.historicoDesc': 'Lavori finiti e interrotti',
   'biblioteca.estatisticas': 'Statistiche',

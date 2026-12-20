@@ -739,8 +739,6 @@ const ja = {
   'biblioteca.ficheirosDesc': '{nome} のファイル',
   'biblioteca.semMaquina': 'マシン未選択',
   'biblioteca.filaDesc': '待機中と実行中のジョブ',
-  'biblioteca.fatiador': 'スライサー',
-  'biblioteca.fatiadorDesc': '印刷用モデルを準備',
   'biblioteca.registo': '記録',
   'biblioteca.historicoDesc': '完了・中断したジョブ',
   'biblioteca.estatisticas': '統計',

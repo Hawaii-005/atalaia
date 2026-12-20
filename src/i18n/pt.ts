@@ -897,73 +897,6 @@ export default {
   'secao.controlos': 'Controlos',
   'settings.tema_ametista': 'Azul-noite com roxo. O predefinido.',
   'comum.eliminar': 'Eliminar',
-  // ——— Fatiador [E1]–[E3]
-  'fatiador.motorIndisponivel':
-    'O motor de fatiamento não respondeu nesta sessão. Fecha e volta a abrir a app; se continuar, reinstala a edição completa.',
-  'fatiador.titulo': 'Fatiar modelo',
-  'fatiador.escolherModelo': 'Escolher STL ou 3MF',
-  'fatiador.impressora': 'Perfil de máquina',
-  'fatiador.filamento': 'Filamento',
-  'fatiador.processo': 'Processo',
-  'fatiador.afc.tituloCritico': 'Não imprimas com este filamento',
-  'fatiador.afc.tituloAviso': 'Confirma antes de imprimir',
-  'fatiador.afc.plaLimite':
-    'A pista tem {material} e o G-code pede bico a {bico} °C — acima de ~235 °C o PLA entope ou carboniza.',
-  'fatiador.afc.materialDiferente':
-    'O G-code é {filamento} e a pista tem {material}.',
-  'fatiador.afc.bicoBaixo':
-    'Bico a {bico} °C está abaixo do mínimo para {material} na pista.',
-  'fatiador.afc.mesaBaixa':
-    'Mesa a {mesa} °C é baixa para {material} — risco de descolar.',
-  'fatiador.afc.afcMudo':
-    'O AFC não respondeu — não é possível confirmar a pista. Confirma o filamento antes de enviar.',
-  'fatiador.afc.afcRecusado':
-    'O AFC respondeu com um redireccionamento para fora da rede — recusado. Confirma o filamento antes de enviar.',
-  'fatiador.afc.pistaNaoMapeada':
-    'O AFC respondeu, mas nenhuma pista serve a ferramenta deste G-code — confirma a pista no AFC.',
-  'fatiador.afc.pista': 'Pista: {nome}',
-  'fatiador.afc.conforme': 'Pista e temperaturas conferem com o AFC.',
-  'fatiador.chapa': 'Chapa',
-  'fatiador.estimativasPendentes': 'Tempo: — · Filamento: —',
-  'fatiador.fatiar': 'FATIAR',
-  'fatiador.manterAberta': 'Mantém a app aberta durante o fatiamento.',
-  'fatiador.cancelarTitulo': 'Cancelar o fatiamento?',
-  'fatiador.cancelarCorpo':
-    'O cálculo é interrompido e os ficheiros temporários são apagados.',
-  'fatiador.cancelarNao': 'Continuar',
-  'fatiador.cancelarSim': 'Sim, cancelar',
-  'fatiador.erroTitulo': 'O fatiamento falhou',
-  'fatiador.erroDesconhecido': 'O motor não indicou a causa.',
-  'fatiador.voltarInicio': 'Voltar ao início',
-  'fatiador.resultadoTitulo': 'Fatiamento concluído',
-  'fatiador.falha.vazio': 'O fatiamento falhou: ficheiro vazio',
-  'fatiador.falha.sem_print_start':
-    'O fatiamento falhou: o G-code não tem PRINT_START',
-  'fatiador.falha.sem_print_end':
-    'O fatiamento falhou: o G-code está cortado (sem PRINT_END)',
-  'fatiador.falha.sem_camadas': 'O fatiamento falhou: o G-code não tem camadas',
-  'fatiador.falha.sem_fim': 'O fatiamento falhou: o ficheiro terminou a meio',
-  'fatiador.tentarDeNovo': 'Tentar de novo',
-  'fatiador.tamanhoFicheiro': 'Ficheiro com {tamanho}',
-  'fatiador.erroLeitura': 'Não foi possível ler o G-code gerado: {causa}',
-  'fatiador.e4.ficheiro': '{nome} · {tamanho}',
-  'fatiador.e4.camadas': 'Camadas',
-  'fatiador.e4.tempo': 'Tempo',
-  'fatiador.e4.gramas': 'Filamento usado',
-  'fatiador.e4.printStart': 'Impressão (PRINT_START)',
-  'fatiador.e4.bico': 'Bico',
-  'fatiador.e4.mesa': 'Mesa',
-  'fatiador.e4.filamentoPrintStart': 'Filamento',
-  'fatiador.avisoPerfil':
-    'Gerado com o perfil escolhido (não verificado na impressora). Primeira impressão com perfil novo: vigia as primeiras camadas.',
-  'fatiador.fatiarOutro': 'Fatiar outro modelo',
-  'fatiador.volume.cabe': 'Cabe no volume útil.',
-  'fatiador.volume.excede':
-    'Excede o volume útil da máquina. Nesta versão não há escala nem rotação: escolhe outro modelo.',
-  'fatiador.volume.volumeIndisponivel':
-    'O perfil não indica o volume útil. Podes fatiar, mas confirma as dimensões antes de imprimir.',
-  'fatiador.volume.dimensoesDesconhecidas':
-    'Não foi possível medir o modelo. Escolhe um STL válido.',
   'nav.agora': 'Agora',
   'nav.maquinas': 'Máquinas',
   'nav.biblioteca': 'Biblioteca',
@@ -973,8 +906,6 @@ export default {
   'biblioteca.ficheirosDesc': 'Ficheiros em {nome}',
   'biblioteca.semMaquina': 'Sem máquina seleccionada',
   'biblioteca.filaDesc': 'Trabalhos à espera e a correr',
-  'biblioteca.fatiador': 'Fatiador',
-  'biblioteca.fatiadorDesc': 'Preparar um modelo para imprimir',
   'biblioteca.registo': 'Registo',
   'biblioteca.historicoDesc': 'Trabalhos terminados e interrompidos',
   'biblioteca.estatisticas': 'Estatísticas',

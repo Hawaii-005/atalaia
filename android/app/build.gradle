@@ -92,25 +92,10 @@ android {
         applicationId 'io.github.hawaii005.atalaia'
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 236
-        versionName "2.5.6"
+        versionCode 237
+        versionName "2.5.7"
     }
     def credenciaisReleaseValidas = new File(System.getProperty('user.home'), '.hermes/cctool-release/credenciais.txt').exists()
-
-    // Duas edições: 'lite' mantém o Atalaia integralmente MIT (sem código nem binário
-    // do fatiador); 'completa' inclui o módulo AGPL-3.0 e é distribuída sob AGPL-3.0.
-    flavorDimensions "edicao"
-    productFlavors {
-        lite {
-            dimension "edicao"
-            // Sem sufixo: a edição lite mantém o applicationId e as atualizações existentes.
-        }
-        completa {
-            dimension "edicao"
-            applicationIdSuffix ".completa"
-            versionNameSuffix "-completa"
-        }
-    }
 
     signingConfigs {
         // Assinatura de release: credenciais em ~/.hermes/cctool-release/
@@ -182,8 +167,6 @@ android {
 }
 
 dependencies {
-    // Fatiador nativo apenas na edição 'completa' (AGPL-3.0).
-    completaImplementation project(':atalaia-slicer')
     // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")
 
@@ -246,13 +229,4 @@ tasks.configureEach { t ->
     if (t.name.startsWith('createBundle') && t.name.endsWith('JsAndAssets')) {
         t.dependsOn(gerarBuildInfo)
     }
-}
-
-// Com os sabores lite/completa não existe a tarefa genérica
-// compileReleaseKotlin (só compileLiteReleaseKotlin e
-// compileCompletaReleaseKotlin). Este alias dá à CI um nome estável para
-// compilar o Kotlin da app — edição lite, que partilha todo o código
-// principal — sem montar APK nem precisar da chave de assinatura.
-tasks.register("compileReleaseKotlin") {
-    dependsOn("compileLiteReleaseKotlin")
 }

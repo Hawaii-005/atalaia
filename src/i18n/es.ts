@@ -743,8 +743,6 @@ const es = {
   'biblioteca.ficheirosDesc': 'Archivos en {nome}',
   'biblioteca.semMaquina': 'Sin máquina seleccionada',
   'biblioteca.filaDesc': 'Trabajos en espera y en curso',
-  'biblioteca.fatiador': 'Laminador',
-  'biblioteca.fatiadorDesc': 'Preparar un modelo para imprimir',
   'biblioteca.registo': 'Registro',
   'biblioteca.historicoDesc': 'Trabajos terminados e interrumpidos',
   'biblioteca.estatisticas': 'Estadísticas',

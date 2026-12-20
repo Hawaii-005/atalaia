@@ -27,12 +27,6 @@ class MainApplication : Application(), ReactApplication {
             packages.add(MonitorPackage())
             packages.add(PartilhaPackage())
             packages.add(HttpLocalPackage())
-            // A edição 'completa' traz o FatiadorPackage (AGPL). A 'lite' não tem a
-            // classe no APK, por isso o registo é opcional e não cria dependência.
-            runCatching {
-              val classe = Class.forName("io.github.hawaii005.atalaia.FatiadorPackage")
-              packages.add(classe.getDeclaredConstructor().newInstance() as ReactPackage)
-            }
             return packages
           }
 

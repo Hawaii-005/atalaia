@@ -884,72 +884,6 @@ const en = {
   'settings.tema_ametista': 'Midnight blue with purple. The default.',
   'comum.eliminar': 'Remove',
   // ——— Slicer [E1]–[E3]
-  'fatiador.motorIndisponivel':
-    'The slicing engine did not respond this session. Close and reopen the app; if it persists, reinstall the full edition.',
-  'fatiador.titulo': 'Slice model',
-  'fatiador.escolherModelo': 'Choose an STL or 3MF',
-  'fatiador.impressora': 'Machine profile',
-  'fatiador.filamento': 'Filament',
-  'fatiador.processo': 'Process',
-  'fatiador.afc.tituloCritico': "Don't print with this filament",
-  'fatiador.afc.tituloAviso': 'Check before printing',
-  'fatiador.afc.plaLimite':
-    'The lane holds {material} but the G-code asks for {bico} °C — above ~235 °C PLA clogs or burns.',
-  'fatiador.afc.materialDiferente':
-    'The G-code is {filamento} and the lane holds {material}.',
-  'fatiador.afc.bicoBaixo':
-    'Nozzle at {bico} °C is below the minimum for {material} in the lane.',
-  'fatiador.afc.mesaBaixa':
-    'Bed at {mesa} °C is low for {material} — it may come off.',
-  'fatiador.afc.afcMudo':
-    'The AFC did not answer — the lane cannot be confirmed. Check the filament before sending.',
-  'fatiador.afc.afcRecusado':
-    'The AFC answered with a redirect outside the network — refused. Check the filament before sending.',
-  'fatiador.afc.pistaNaoMapeada':
-    'The AFC answered, but no lane serves this G-code tool — set the lane map in the AFC.',
-  'fatiador.afc.pista': 'Lane: {nome}',
-  'fatiador.afc.conforme': 'Lane and temperatures match the AFC.',
-  'fatiador.chapa': 'Build plate',
-  'fatiador.estimativasPendentes': 'Time: — · Filament: —',
-  'fatiador.fatiar': 'SLICE',
-  'fatiador.manterAberta': 'Keep the app open while slicing.',
-  'fatiador.cancelarTitulo': 'Cancel slicing?',
-  'fatiador.cancelarCorpo':
-    'The calculation stops and temporary files are deleted.',
-  'fatiador.cancelarNao': 'Continue',
-  'fatiador.cancelarSim': 'Yes, cancel',
-  'fatiador.erroTitulo': 'Slicing failed',
-  'fatiador.erroDesconhecido': 'The engine gave no reason.',
-  'fatiador.voltarInicio': 'Back to start',
-  'fatiador.resultadoTitulo': 'Slicing finished',
-  'fatiador.falha.vazio': 'Slicing failed: the file is empty',
-  'fatiador.falha.sem_print_start':
-    'Slicing failed: the G-code has no PRINT_START',
-  'fatiador.falha.sem_print_end':
-    'Slicing failed: the G-code is cut short (no PRINT_END)',
-  'fatiador.falha.sem_camadas': 'Slicing failed: the G-code has no layers',
-  'fatiador.falha.sem_fim': 'Slicing failed: the file ended midway',
-  'fatiador.tentarDeNovo': 'Try again',
-  'fatiador.tamanhoFicheiro': 'File of {tamanho}',
-  'fatiador.erroLeitura': 'Could not read the generated G-code: {causa}',
-  'fatiador.e4.ficheiro': '{nome} · {tamanho}',
-  'fatiador.e4.camadas': 'Layers',
-  'fatiador.e4.tempo': 'Time',
-  'fatiador.e4.gramas': 'Filament used',
-  'fatiador.e4.printStart': 'Print (PRINT_START)',
-  'fatiador.e4.bico': 'Nozzle',
-  'fatiador.e4.mesa': 'Bed',
-  'fatiador.e4.filamentoPrintStart': 'Filament',
-  'fatiador.avisoPerfil':
-    'Generated with the chosen profile (not verified on the printer). On the first print with a new profile, watch the first layers.',
-  'fatiador.fatiarOutro': 'Slice another model',
-  'fatiador.volume.cabe': 'Fits the build volume.',
-  'fatiador.volume.excede':
-    'Larger than the machine build volume. This version has no scale or rotation: pick another model.',
-  'fatiador.volume.volumeIndisponivel':
-    'The profile has no build volume. You can slice, but check the dimensions before printing.',
-  'fatiador.volume.dimensoesDesconhecidas':
-    'The model could not be measured. Choose a valid STL.',
   // ——— Precisão Laranja (fase 1): navegação
   'nav.agora': 'Now',
   'nav.maquinas': 'Machines',
@@ -960,8 +894,6 @@ const en = {
   'biblioteca.ficheirosDesc': 'Files on {nome}',
   'biblioteca.semMaquina': 'No machine selected',
   'biblioteca.filaDesc': 'Waiting and running jobs',
-  'biblioteca.fatiador': 'Slicer',
-  'biblioteca.fatiadorDesc': 'Prepare a model to print',
   'biblioteca.registo': 'Record',
   'biblioteca.historicoDesc': 'Finished and interrupted jobs',
   'biblioteca.estatisticas': 'Statistics',

@@ -697,8 +697,6 @@ const zh = {
   'biblioteca.ficheirosDesc': '{nome} 上的文件',
   'biblioteca.semMaquina': '未选择机器',
   'biblioteca.filaDesc': '等待和正在运行的任务',
-  'biblioteca.fatiador': '切片软件',
-  'biblioteca.fatiadorDesc': '准备要打印的模型',
   'biblioteca.registo': '记录',
   'biblioteca.historicoDesc': '已完成和中断的任务',
   'biblioteca.estatisticas': '统计',
