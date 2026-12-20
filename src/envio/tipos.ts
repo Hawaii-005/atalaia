@@ -1,7 +1,6 @@
 /**
- * Tipos do envio para Moonraker (COSMOS). Nada aqui fala com a rede, com o
- * React ou com o módulo nativo do fatiador — a variante lite (MIT) importa
- * estes ficheiros com G-code vindo de outras fontes.
+ * Tipos do envio para Moonraker (COSMOS). Nada aqui fala com a rede nem com
+ * o React: é G-code vindo de outras fontes.
  */
 
 /** Fases do caminho feliz. Os erros não são fases: ver `ErroEnvio`. */

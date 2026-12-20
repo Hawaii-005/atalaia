@@ -883,7 +883,6 @@ const en = {
   'secao.controlos': 'Controls',
   'settings.tema_ametista': 'Midnight blue with purple. The default.',
   'comum.eliminar': 'Remove',
-  // ——— Slicer [E1]–[E3]
   // ——— Precisão Laranja (fase 1): navegação
   'nav.agora': 'Now',
   'nav.maquinas': 'Machines',
