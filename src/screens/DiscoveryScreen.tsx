@@ -16,6 +16,7 @@ import {
   discoverPrinters,
   getLocalSubnet,
 } from '../utils/PrinterDiscovery';
+import { corresponder } from '../utils/discoveryMatch';
 import { t, useIdioma } from '../i18n';
 import { useTheme } from '../contexts/ThemeContext';
 import { hexDe } from '../theme/temas';
@@ -75,18 +76,17 @@ export const DiscoveryScreen = ({ navigation }: any) => {
   }, [runScan]);
 
   const printerFor = (device: DiscoveredPrinter) => {
-    const byIp = printers.find(p => p.ipAddress === device.ip);
-    if (byIp) {
-      return { printer: byIp, action: 'added' as const };
+    const m = corresponder(printers, device);
+    if (m.estado === 'atualizar') {
+      return {
+        printer: printers.find(p => p.id === m.id),
+        action: 'update' as const,
+      };
     }
-    const byName = printers.find(
-      p =>
-        p.printerName.trim().toLowerCase() === device.name.trim().toLowerCase()
-    );
-    if (byName) {
-      return { printer: byName, action: 'update' as const };
-    }
-    return { printer: undefined, action: 'add' as const };
+    return {
+      printer: undefined,
+      action: m.estado === 'adicionada' ? ('added' as const) : ('add' as const),
+    };
   };
 
   const handleAdd = (device: DiscoveredPrinter) => {
