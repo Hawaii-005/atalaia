@@ -8,6 +8,16 @@ import {
   variaveis,
 } from '../theme/temas';
 
+/** Mapeia nomes antigos que podem estar guardados no telemóvel do utilizador. */
+const MAPEAMENTO_TEMAS: Record<string, TemaId | undefined> = {
+  ametista: 'escuro',
+  esmeralda: 'escuro',
+  cobre: 'escuro',
+  citrino: 'escuro',
+  quartzo: 'claro',
+  azulejo: 'claro',
+  conceito: 'escuro',
+};
 const CHAVE = 'temaApp';
 
 interface ThemeContextType {
@@ -32,14 +42,14 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
     const carregar = async () => {
       try {
         const bruto = await AsyncStorage.getItem(CHAVE);
-        // 'conceito' era o tema roxo antes de passar a chamar-se 'ametista'.
-        const guardado = (
-          bruto === 'conceito' ? 'ametista' : bruto
-        ) as TemaId | null;
-        if (guardado && TEMAS[guardado]) {
-          _setTemaId(guardado);
-        } else if (guardado) {
-          // Tema que já não existe (ex.: 'vidro', removido em 2.3.7).
+        // Mapeia nomes antigos guardados no telemóvel para os dois temas válidos.
+        const real = (MAPEAMENTO_TEMAS[bruto ?? ''] ?? bruto) as
+          | TemaId
+          | undefined;
+        if (real && TEMAS[real]) {
+          _setTemaId(real);
+        } else if (bruto) {
+          // Tema que já não existe: limpa para voltar ao default.
           await AsyncStorage.removeItem(CHAVE);
         }
       } catch (e) {

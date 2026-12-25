@@ -9,13 +9,7 @@ import type { EstadoTrabalho } from '../types';
 
 // ───────────────────────── Paleta ─────────────────────────
 
-export type NomeTema =
-  | 'ametista'
-  | 'esmeralda'
-  | 'cobre'
-  | 'citrino'
-  | 'quartzo'
-  | 'azulejo';
+export type NomeTema = 'escuro' | 'claro';
 
 export interface Paleta {
   modo: 'escuro' | 'claro';
@@ -57,7 +51,8 @@ export interface Paleta {
  * 2026. O identificador interno continua `ametista` para não perder a escolha
  * já guardada nos telefones que têm a app instalada.
  */
-const meiaNoite: Paleta = {
+/** Tema escuro — fundo quase preto, acentos púrpura. Herdado do «ametista». */
+const escuro: Paleta = {
   modo: 'escuro',
   fundo: '#05080F',
   cartao: '#0D1424',
@@ -85,93 +80,8 @@ const meiaNoite: Paleta = {
   cameraBase: '#05080F',
 };
 
-const esmeralda: Paleta = {
-  modo: 'escuro',
-  fundo: '#0E1A15',
-  cartao: '#16261F',
-  cartaoAlt: '#1E3329',
-  trilha: '#2A4438',
-  contorno: '#2A4438',
-  barraNav: '#0C1712',
-  pilulaNav: '#1E4B3A',
-  texto: '#FFFFFF',
-  textoSecundario: '#9CB3A8',
-  primaria: '#34D399',
-  textoSobrePrimaria: '#06261A',
-  sucesso: '#4ADE80',
-  sucessoFundo: '#16352A',
-  aviso: '#FBBF24',
-  avisoFundo: '#3A2A08',
-  perigo: '#F87171',
-  perigoFundo: '#3B1F22',
-  textoSobrePerigo: '#2B0B0B',
-  bico: '#FBBF24',
-  mesa: '#34D399',
-  camara: '#A3E635',
-  sobreposicao: 'rgba(0,0,0,0.62)',
-  cameraTopo: '#1B2B24',
-  cameraBase: '#4F5F45',
-};
-
-const cobre: Paleta = {
-  modo: 'escuro',
-  fundo: '#1A1210',
-  cartao: '#241A16',
-  cartaoAlt: '#2F211C',
-  trilha: '#40302A',
-  contorno: '#40302A',
-  barraNav: '#150F0D',
-  pilulaNav: '#4A2C21',
-  texto: '#FFF6F0',
-  textoSecundario: '#B9A196',
-  primaria: '#F97316',
-  textoSobrePrimaria: '#2A1206',
-  sucesso: '#4ADE80',
-  sucessoFundo: '#1E3527',
-  aviso: '#FBBF24',
-  avisoFundo: '#3A2A08',
-  perigo: '#F87171',
-  perigoFundo: '#3B1F1F',
-  textoSobrePerigo: '#2B0B0B',
-  bico: '#FDBA74',
-  mesa: '#F97316',
-  camara: '#4ADE80',
-  sobreposicao: 'rgba(0,0,0,0.62)',
-  cameraTopo: '#2A211D',
-  cameraBase: '#6B5344',
-};
-
-/** Verde-lima sobre base azeitona: o verde e o laranja juntos. */
-const citrino: Paleta = {
-  modo: 'escuro',
-  fundo: '#131A12',
-  cartao: '#1C261A',
-  cartaoAlt: '#26331F',
-  trilha: '#35452A',
-  contorno: '#35452A',
-  barraNav: '#101610',
-  pilulaNav: '#3E5222',
-  texto: '#F7FFF0',
-  textoSecundario: '#A8B79B',
-  primaria: '#A3E635',
-  textoSobrePrimaria: '#1A2405',
-  sucesso: '#22C55E',
-  sucessoFundo: '#1B3320',
-  aviso: '#FB923C',
-  avisoFundo: '#3A2410',
-  perigo: '#F87171',
-  perigoFundo: '#3B1F1F',
-  textoSobrePerigo: '#2B0B0B',
-  bico: '#FB923C',
-  mesa: '#A3E635',
-  camara: '#FB923C',
-  sobreposicao: 'rgba(0,0,0,0.62)',
-  cameraTopo: '#222B1B',
-  cameraBase: '#5F6540',
-};
-
-/** Claro: a mesma ideia do Ametista, em fundo de porcelana. */
-const quartzo: Paleta = {
+/** Tema claro — fundo porcelana, acentos púrpura. Herdado do «quartzo». */
+const claro: Paleta = {
   modo: 'claro',
   fundo: '#F6F4FB',
   cartao: '#FFFFFF',
@@ -199,56 +109,36 @@ const quartzo: Paleta = {
   cameraBase: '#A9A2BA',
 };
 
-/** Claro sem roxo: branco de azulejo com azul. */
-const azulejo: Paleta = {
-  modo: 'claro',
-  fundo: '#F2F6FB',
-  cartao: '#FFFFFF',
-  cartaoAlt: '#E7EEF8',
-  trilha: '#CFDBEA',
-  contorno: '#CFDBEA',
-  barraNav: '#FFFFFF',
-  pilulaNav: '#D8E6FB',
-  texto: '#152238',
-  textoSecundario: '#5B6B82',
-  primaria: '#2563EB',
-  textoSobrePrimaria: '#FFFFFF',
-  sucesso: '#15803D',
-  sucessoFundo: '#DCFCE7',
-  aviso: '#B45309',
-  avisoFundo: '#FEF3C7',
-  perigo: '#DC2626',
-  perigoFundo: '#FEE2E2',
-  textoSobrePerigo: '#FFFFFF',
-  bico: '#B45309',
-  mesa: '#2563EB',
-  camara: '#15803D',
-  sobreposicao: 'rgba(12,24,44,0.45)',
-  cameraTopo: '#C9D6E6',
-  cameraBase: '#A2B0C2',
-};
+/** O tema escuro usa a paleta do antigo «ametista». Quem tinha outro guarda essa string — a app mapeia automaticamente para um dos dois temas válidos quando ler. */
 
 export const temas: Record<NomeTema, Paleta> = {
-  ametista: meiaNoite,
-  esmeralda,
-  cobre,
-  citrino,
-  quartzo,
-  azulejo,
+  escuro,
+  claro,
 };
-export const temaPredefinido: NomeTema = 'ametista';
+export const temaPredefinido: NomeTema = 'escuro';
 
 export const nomesDosTemas: Record<NomeTema, string> = {
-  ametista: 'Meia-noite',
-  esmeralda: 'Esmeralda',
-  cobre: 'Cobre',
-  citrino: 'Citrino',
-  quartzo: 'Quartzo',
-  azulejo: 'Azulejo',
+  escuro: 'Escuro',
+  claro: 'Claro',
 };
 
-export const obterPaleta = (nome: NomeTema | undefined): Paleta =>
-  temas[nome ?? temaPredefinido] ?? meiaNoite;
+/** Mapeia temas antigos inválidos (ex.: guardados em telefones com app instalada). */
+const MAPEAMENTO_TEMAS: Record<string, NomeTema> = {
+  ametista: 'escuro',
+  esmeralda: 'escuro',
+  cobre: 'escuro',
+  citrino: 'escuro',
+  quartzo: 'claro',
+  azulejo: 'claro',
+  conceito: 'escuro', // renome antigo do ametista
+};
+
+export const obterPaleta = (nome: NomeTema | undefined): Paleta => {
+  if (!nome) return temas[temaPredefinido];
+  // Se é um nome antigo, converte; se não existe, default.
+  const real = (MAPEAMENTO_TEMAS[nome] ?? nome) as NomeTema;
+  return temas[real] ?? temas[temaPredefinido];
+};
 
 // ───────────────────────── Forma e espaço ─────────────────────────
 

@@ -79,12 +79,8 @@ const traduzir = (p: PaletaV6): Paleta => ({
 });
 
 const DESCRICOES: Record<TemaId, string> = {
-  ametista: 'Azul-noite com roxo. O predefinido.',
-  esmeralda: 'Verde profundo, para quem prefere calma.',
-  cobre: 'Laranja quente sobre castanho-escuro.',
-  citrino: 'Verde-lima com laranja nos avisos.',
-  quartzo: 'Claro, em porcelana, com o roxo do conceito.',
-  azulejo: 'Claro e azul, sem roxo.',
+  escuro: 'Fundo quase preto, acentos púrpura.',
+  claro: 'Fundo porcelana, acentos púrpura.',
 };
 
 const construir = (id: TemaId): Tema => {
@@ -100,22 +96,11 @@ const construir = (id: TemaId): Tema => {
 };
 
 export const TEMAS: Record<TemaId, Tema> = {
-  ametista: construir('ametista'),
-  esmeralda: construir('esmeralda'),
-  cobre: construir('cobre'),
-  citrino: construir('citrino'),
-  quartzo: construir('quartzo'),
-  azulejo: construir('azulejo'),
+  escuro: construir('escuro'),
+  claro: construir('claro'),
 };
 
-export const ORDEM_TEMAS: TemaId[] = [
-  'ametista',
-  'esmeralda',
-  'cobre',
-  'citrino',
-  'quartzo',
-  'azulejo',
-];
+export const ORDEM_TEMAS: TemaId[] = ['escuro', 'claro'];
 export const TEMA_PREDEFINIDO: TemaId = temaPredefinido;
 
 /** "18 16 34" → "#121022" (para sítios que não aceitam variáveis) */

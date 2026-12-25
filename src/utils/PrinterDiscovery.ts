@@ -287,7 +287,7 @@ export const probeMoonraker = async (
         const data = await res.json();
         if (data?.result) {
           return {
-            ip: `${ip}${porta}`,
+            ip,
             name: 'Centauri Carbon (COSMOS)',
             firmware: 'COSMOS Klipper',
             kind: 'fdm',
