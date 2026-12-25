@@ -3,6 +3,7 @@ import {
   temaPredefinido,
   nomesDosTemas,
   duracaoMovimento,
+  normalizarTema,
 } from '../src/theme/tokensV6';
 import { ORDEM_TEMAS, TEMAS, TEMA_PREDEFINIDO } from '../src/theme/temas';
 
@@ -31,22 +32,34 @@ const contraste = (a: string, b: string): number => {
   return (maior + 0.05) / (menor + 0.05);
 };
 
-describe('Temas visíveis no selector (v1)', () => {
+describe('Temas visíveis no selector (2)', () => {
   const TEMAS_VISIVEIS = [
     'precisao',
     'precisaoNoite',
-    'cobre',
-    'citrino',
   ] as (typeof ORDEM_TEMAS)[number][];
   it.each(TEMAS_VISIVEIS)('%s está em ORDEM_TEMAS e TEMAS', id => {
     expect(ORDEM_TEMAS).toContain(id);
     expect(TEMAS[id]).toBeDefined();
   });
 
-  it('só quatro temas estão visíveis na ordem', () => {
-    expect(ORDEM_TEMAS.length).toBe(4);
-    expect(ORDEM_TEMAS[0]).toBe('precisao');
-    expect(ORDEM_TEMAS[1]).toBe('precisaoNoite');
+  it('só dois temas estão visíveis na ordem', () => {
+    expect(ORDEM_TEMAS).toEqual(['precisao', 'precisaoNoite']);
+    expect(Object.keys(TEMAS).length).toBe(2);
+  });
+
+  it('converte temas antigos guardados para o par claro/escuro', () => {
+    expect(normalizarTema('oficina')).toBe('precisao');
+    expect(normalizarTema('quartzo')).toBe('precisao');
+    expect(normalizarTema('azulejo')).toBe('precisao');
+    expect(normalizarTema('ametista')).toBe('precisaoNoite');
+    expect(normalizarTema('esmeralda')).toBe('precisaoNoite');
+    expect(normalizarTema('cobre')).toBe('precisaoNoite');
+    expect(normalizarTema('citrino')).toBe('precisaoNoite');
+    expect(normalizarTema('conceito')).toBe('precisaoNoite');
+    expect(normalizarTema('precisao')).toBe('precisao');
+    expect(normalizarTema('precisaoNoite')).toBe('precisaoNoite');
+    expect(normalizarTema(null)).toBeNull();
+    expect(normalizarTema('vidro')).toBeNull();
   });
 });
 
