@@ -235,20 +235,22 @@ const descobrirComVarredura = async (
     );
   }
 
+  // O broadcast UDP só encontra as SDCP (Elegoo). As COSMOS/Klipper respondem
+  // apenas ao varrimento HTTP (/server/info) — com uma Saturn e uma Centauri
+  // na mesma rede, parar no UDP deixava a COSMOS de fora. O UDP só semeia o
+  // mapa para o varrimento não voltar a sondar o que já se sabe.
   const viaUdp = await udpDiscovery(subnet);
-  if (viaUdp.length > 0) {
-    onProgress?.(254, 254);
-    return viaUdp;
-  }
+  const encontrados = new Map<string, DiscoveredPrinter>();
+  viaUdp.forEach(p => encontrados.set(p.ip, p));
 
   const hosts = Array.from({ length: 254 }, (_, i) => `${subnet}.${i + 1}`);
-  const found: DiscoveredPrinter[] = [];
   let scanned = 0;
 
   for (let i = 0; i < hosts.length; i += CONCURRENCY) {
     const batch = hosts.slice(i, i + CONCURRENCY);
     const results = await Promise.all(
       batch.map(async ip => {
+        if (encontrados.has(ip)) return null;
         const sdcp = await probePrinter(ip);
         if (sdcp) return sdcp;
         return await probeMoonraker(ip);
@@ -256,14 +258,14 @@ const descobrirComVarredura = async (
     );
     results.forEach(result => {
       if (result) {
-        found.push(result);
+        encontrados.set(result.ip, result);
       }
     });
     scanned += batch.length;
     onProgress?.(scanned, hosts.length);
   }
 
-  return found;
+  return Array.from(encontrados.values());
 };
 
 /**
