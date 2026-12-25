@@ -16,6 +16,7 @@ import {
   discoverPrinters,
   getLocalSubnet,
 } from '../utils/PrinterDiscovery';
+import { corresponder } from '../utils/discoveryMatch';
 import { t, useIdioma } from '../i18n';
 import { useTheme } from '../contexts/ThemeContext';
 import { hexDe } from '../theme/temas';
@@ -74,42 +75,18 @@ export const DiscoveryScreen = ({ navigation }: any) => {
     runScan();
   }, [runScan]);
 
-  /** Remove porta de um IP descoberto, para comparar com o guardado sem falsos negativos. */
-  const semPorta = (ip: string) => ip.replace(/:\d+$/, '');
-
   const printerFor = (device: DiscoveredPrinter) => {
-    const alvo = semPorta(device.ip);
-    // Match principal: IP direto (caso comum — mesmo rede, sem DHCP swap).
-    if (printers.some(p => p.ipAddress === alvo)) {
-      return { printer: undefined, action: 'added' as const };
+    const m = corresponder(printers, device);
+    if (m.estado === 'atualizar') {
+      return {
+        printer: printers.find(p => p.id === m.id),
+        action: 'update' as const,
+      };
     }
-    // Se mainboardId bate, é a mesma máquina com IP mudado pelo DHCP.
-    const porHardware = printers.find(
-      p =>
-        p.mainboardId &&
-        device.mainboardId &&
-        p.mainboardId.toLowerCase() === device.mainboardId.toLowerCase()
-    );
-    if (porHardware) {
-      return { printer: porHardware, action: 'update' as const };
-    }
-    // Sem mainboardId: tentar match por nome normalizado (sem «Centauri Carbon (COSMOS)» vs «Centauri Carbon»).
-    const porNome = printers.find(p => {
-      const a = p.printerName
-        .toLowerCase()
-        .replace(/\s*\(cosmos\)/g, '')
-        .trim();
-      const b = device.name
-        .toLowerCase()
-        .replace(/\s*\(cosmos\)/g, '')
-        .trim();
-      return a === b;
-    });
-    if (porNome) {
-      return { printer: porNome, action: 'update' as const };
-    }
-    // Sem correspondência: tratar como nova impressora.
-    return { printer: undefined, action: 'add' as const };
+    return {
+      printer: undefined,
+      action: m.estado === 'adicionada' ? ('added' as const) : ('add' as const),
+    };
   };
 
   const handleAdd = (device: DiscoveredPrinter) => {
