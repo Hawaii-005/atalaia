@@ -7,6 +7,7 @@ import {
   TemaId,
   variaveis,
 } from '../theme/temas';
+import { normalizarTema } from '../theme/tokensV6';
 
 const CHAVE = 'temaApp';
 
@@ -32,14 +33,16 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
     const carregar = async () => {
       try {
         const bruto = await AsyncStorage.getItem(CHAVE);
-        // 'conceito' era o tema roxo antes de passar a chamar-se 'ametista'.
-        const guardado = (
-          bruto === 'conceito' ? 'ametista' : bruto
-        ) as TemaId | null;
-        if (guardado && TEMAS[guardado]) {
+        // Converte temas antigos (ex.: 'oficina' → 'precisao', 'ametista' →
+        // 'precisaoNoite') para o par actual claro/escuro.
+        const guardado = normalizarTema(bruto);
+        if (guardado) {
           _setTemaId(guardado);
-        } else if (guardado) {
-          // Tema que já não existe (ex.: 'vidro', removido em 2.3.7).
+          if (guardado !== bruto) {
+            await AsyncStorage.setItem(CHAVE, guardado);
+          }
+        } else if (bruto) {
+          // Tema que já não existe: limpa para voltar ao default.
           await AsyncStorage.removeItem(CHAVE);
         }
       } catch (e) {

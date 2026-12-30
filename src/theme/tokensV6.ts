@@ -9,16 +9,7 @@ import type { EstadoTrabalho } from '../types';
 
 // ───────────────────────── Paleta ─────────────────────────
 
-export type NomeTema =
-  | 'precisao'
-  | 'precisaoNoite'
-  | 'oficina'
-  | 'ametista'
-  | 'esmeralda'
-  | 'cobre'
-  | 'citrino'
-  | 'quartzo'
-  | 'azulejo';
+export type NomeTema = 'precisao' | 'precisaoNoite';
 
 export interface Paleta {
   modo: 'escuro' | 'claro';
@@ -63,276 +54,6 @@ export interface Paleta {
   cameraTopo: string; //       gradiente de substituição quando não há imagem
   cameraBase: string;
 }
-
-/**
- * Sete temas: «Oficina Clara» (claro, o predefinido desde 2026-12-09) e os
- * seis anteriores, de pedra e metal, incluindo o escuro «Meia-noite» como
- * opção nocturna. Os identificadores antigos mantêm-se para não perder a
- * escolha já guardada nos telefones que têm a app instalada: quem escolheu
- * um tema continua com ele; só instalações novas (ou sem escolha guardada)
- * arrancam em Oficina Clara.
- */
-/**
- * «Oficina Clara» — conceito B escolhido pelo Bruno (2026-12-09) e novo
- * predefinido: porcelana quente, teal como acção principal e laranja só
- * para calor/acento. O vermelho continua reservado a perigo/parar, para a
- * cor de marca nunca se confundir com um estado destrutivo. Os pares
- * texto/fundo têm contraste verificado em tests/temas.test.ts.
- */
-const oficinaClara: Paleta = {
-  modo: 'claro',
-  fundo: '#F7F3EC',
-  cartao: '#FFFDF8',
-  cartaoAlt: '#F1EADD',
-  trilha: '#E4D9C4',
-  contorno: '#D9CCB2',
-  barraNav: '#FFFDF8',
-  pilulaNav: '#D3ECE6',
-  texto: '#29241D',
-  textoSecundario: '#655C4F',
-  primaria: '#0F766E',
-  textoSobrePrimaria: '#FFFFFF',
-  sucesso: '#166534',
-  sucessoFundo: '#DCF0DF',
-  aviso: '#92400E',
-  avisoFundo: '#FBEED3',
-  perigo: '#B91C1C',
-  perigoFundo: '#FBE3E0',
-  textoSobrePerigo: '#FFFFFF',
-  bico: '#C2410C',
-  mesa: '#0F766E',
-  camara: '#166534',
-  primariaTexto: '#B84A06',
-  acentoGrafico: '#E85D04',
-  ilha: '#1D1A16',
-  ilhaAlt: '#2A251F',
-  ilhaTexto: '#F7F3EC',
-  ilhaTextoSecundario: '#C9BFA9',
-  ilhaContorno: '#3A332A',
-  barraMaterial: 'rgba(255,253,248,0.86)',
-  sobreposicao: 'rgba(43,33,20,0.48)',
-  cameraTopo: '#E9DFCC',
-  cameraBase: '#C9B998',
-};
-
-const meiaNoite: Paleta = {
-  modo: 'escuro',
-  fundo: '#05080F',
-  cartao: '#0D1424',
-  cartaoAlt: '#1A2540',
-  trilha: '#222E4A',
-  contorno: '#222E4A',
-  barraNav: '#080E1A',
-  pilulaNav: '#26345E',
-  texto: '#F2F6FF',
-  textoSecundario: '#93A1BE',
-  primaria: '#8B7CF6',
-  textoSobrePrimaria: '#0A0D18',
-  sucesso: '#34D399',
-  sucessoFundo: '#0E3A2A',
-  aviso: '#FBBF24',
-  avisoFundo: '#3A2C0C',
-  perigo: '#F87171',
-  perigoFundo: '#3C1620',
-  textoSobrePerigo: '#FFFFFF',
-  bico: '#FBBF24',
-  mesa: '#8B7CF6',
-  camara: '#34D399',
-  primariaTexto: '#A99BFF',
-  acentoGrafico: '#8B7CF6',
-  ilha: '#0D1424',
-  ilhaAlt: '#1A2540',
-  ilhaTexto: '#F2F6FF',
-  ilhaTextoSecundario: '#93A1BE',
-  ilhaContorno: '#26345E',
-  barraMaterial: 'rgba(8,14,26,0.86)',
-  sobreposicao: 'rgba(2,5,12,0.70)',
-  cameraTopo: '#0D1424',
-  cameraBase: '#05080F',
-};
-
-const esmeralda: Paleta = {
-  modo: 'escuro',
-  fundo: '#0E1A15',
-  cartao: '#16261F',
-  cartaoAlt: '#1E3329',
-  trilha: '#2A4438',
-  contorno: '#2A4438',
-  barraNav: '#0C1712',
-  pilulaNav: '#1E4B3A',
-  texto: '#FFFFFF',
-  textoSecundario: '#9CB3A8',
-  primaria: '#34D399',
-  textoSobrePrimaria: '#06261A',
-  sucesso: '#4ADE80',
-  sucessoFundo: '#16352A',
-  aviso: '#FBBF24',
-  avisoFundo: '#3A2A08',
-  perigo: '#F87171',
-  perigoFundo: '#3B1F22',
-  textoSobrePerigo: '#2B0B0B',
-  bico: '#FBBF24',
-  mesa: '#34D399',
-  camara: '#A3E635',
-  primariaTexto: '#34D399',
-  acentoGrafico: '#34D399',
-  ilha: '#101F18',
-  ilhaAlt: '#1E3329',
-  ilhaTexto: '#FFFFFF',
-  ilhaTextoSecundario: '#9CB3A8',
-  ilhaContorno: '#2A4438',
-  barraMaterial: 'rgba(12,23,18,0.86)',
-  sobreposicao: 'rgba(0,0,0,0.62)',
-  cameraTopo: '#1B2B24',
-  cameraBase: '#4F5F45',
-};
-
-const cobre: Paleta = {
-  modo: 'escuro',
-  fundo: '#1A1210',
-  cartao: '#241A16',
-  cartaoAlt: '#2F211C',
-  trilha: '#40302A',
-  contorno: '#40302A',
-  barraNav: '#150F0D',
-  pilulaNav: '#4A2C21',
-  texto: '#FFF6F0',
-  textoSecundario: '#B9A196',
-  primaria: '#F97316',
-  textoSobrePrimaria: '#2A1206',
-  sucesso: '#4ADE80',
-  sucessoFundo: '#1E3527',
-  aviso: '#FBBF24',
-  avisoFundo: '#3A2A08',
-  perigo: '#F87171',
-  perigoFundo: '#3B1F1F',
-  textoSobrePerigo: '#2B0B0B',
-  bico: '#FDBA74',
-  mesa: '#F97316',
-  camara: '#4ADE80',
-  primariaTexto: '#FDBA74',
-  acentoGrafico: '#F97316',
-  ilha: '#1E1512',
-  ilhaAlt: '#2F211C',
-  ilhaTexto: '#FFF6F0',
-  ilhaTextoSecundario: '#B9A196',
-  ilhaContorno: '#40302A',
-  barraMaterial: 'rgba(21,15,13,0.86)',
-  sobreposicao: 'rgba(0,0,0,0.62)',
-  cameraTopo: '#2A211D',
-  cameraBase: '#6B5344',
-};
-
-/** Verde-lima sobre base azeitona: o verde e o laranja juntos. */
-const citrino: Paleta = {
-  modo: 'escuro',
-  fundo: '#131A12',
-  cartao: '#1C261A',
-  cartaoAlt: '#26331F',
-  trilha: '#35452A',
-  contorno: '#35452A',
-  barraNav: '#101610',
-  pilulaNav: '#3E5222',
-  texto: '#F7FFF0',
-  textoSecundario: '#A8B79B',
-  primaria: '#A3E635',
-  textoSobrePrimaria: '#1A2405',
-  sucesso: '#22C55E',
-  sucessoFundo: '#1B3320',
-  aviso: '#FB923C',
-  avisoFundo: '#3A2410',
-  perigo: '#F87171',
-  perigoFundo: '#3B1F1F',
-  textoSobrePerigo: '#2B0B0B',
-  bico: '#FB923C',
-  mesa: '#A3E635',
-  camara: '#FB923C',
-  primariaTexto: '#A3E635',
-  acentoGrafico: '#A3E635',
-  ilha: '#182114',
-  ilhaAlt: '#26331F',
-  ilhaTexto: '#F7FFF0',
-  ilhaTextoSecundario: '#A8B79B',
-  ilhaContorno: '#35452A',
-  barraMaterial: 'rgba(16,22,16,0.86)',
-  sobreposicao: 'rgba(0,0,0,0.62)',
-  cameraTopo: '#222B1B',
-  cameraBase: '#5F6540',
-};
-
-/** Claro: a mesma ideia do Ametista, em fundo de porcelana. */
-const quartzo: Paleta = {
-  modo: 'claro',
-  fundo: '#F6F4FB',
-  cartao: '#FFFFFF',
-  cartaoAlt: '#EDE9F7',
-  trilha: '#D9D3EA',
-  contorno: '#D9D3EA',
-  barraNav: '#FFFFFF',
-  pilulaNav: '#E4DBFA',
-  texto: '#1B1730',
-  textoSecundario: '#6B6480',
-  primaria: '#7C3AED',
-  textoSobrePrimaria: '#FFFFFF',
-  sucesso: '#15803D',
-  sucessoFundo: '#DCFCE7',
-  aviso: '#B45309',
-  avisoFundo: '#FEF3C7',
-  perigo: '#DC2626',
-  perigoFundo: '#FEE2E2',
-  textoSobrePerigo: '#FFFFFF',
-  bico: '#B45309',
-  mesa: '#7C3AED',
-  camara: '#15803D',
-  primariaTexto: '#7C3AED',
-  acentoGrafico: '#7C3AED',
-  ilha: '#211B38',
-  ilhaAlt: '#2E2750',
-  ilhaTexto: '#F6F4FB',
-  ilhaTextoSecundario: '#B9B2D4',
-  ilhaContorno: '#3D3560',
-  barraMaterial: 'rgba(255,255,255,0.86)',
-  sobreposicao: 'rgba(18,14,40,0.45)',
-  cameraTopo: '#CFCADD',
-  cameraBase: '#A9A2BA',
-};
-
-/** Claro sem roxo: branco de azulejo com azul. */
-const azulejo: Paleta = {
-  modo: 'claro',
-  fundo: '#F2F6FB',
-  cartao: '#FFFFFF',
-  cartaoAlt: '#E7EEF8',
-  trilha: '#CFDBEA',
-  contorno: '#CFDBEA',
-  barraNav: '#FFFFFF',
-  pilulaNav: '#D8E6FB',
-  texto: '#152238',
-  textoSecundario: '#5B6B82',
-  primaria: '#2563EB',
-  textoSobrePrimaria: '#FFFFFF',
-  sucesso: '#15803D',
-  sucessoFundo: '#DCFCE7',
-  aviso: '#B45309',
-  avisoFundo: '#FEF3C7',
-  perigo: '#DC2626',
-  perigoFundo: '#FEE2E2',
-  textoSobrePerigo: '#FFFFFF',
-  bico: '#B45309',
-  mesa: '#2563EB',
-  camara: '#15803D',
-  primariaTexto: '#2563EB',
-  acentoGrafico: '#2563EB',
-  ilha: '#16263E',
-  ilhaAlt: '#21365A',
-  ilhaTexto: '#F2F6FB',
-  ilhaTextoSecundario: '#A9BCD4',
-  ilhaContorno: '#2E4A73',
-  barraMaterial: 'rgba(255,255,255,0.86)',
-  sobreposicao: 'rgba(12,24,44,0.45)',
-  cameraTopo: '#C9D6E6',
-  cameraBase: '#A2B0C2',
-};
 
 /**
  * «Precisão Laranja» — conceito D (Apple × Prusa), predefinido desde a
@@ -417,26 +138,36 @@ const precisaoNoite: Paleta = {
 export const temas: Record<NomeTema, Paleta> = {
   precisao: precisaoLaranja,
   precisaoNoite,
-  oficina: oficinaClara,
-  ametista: meiaNoite,
-  esmeralda,
-  cobre,
-  citrino,
-  quartzo,
-  azulejo,
 };
 export const temaPredefinido: NomeTema = 'precisao';
 
 export const nomesDosTemas: Record<NomeTema, string> = {
   precisao: 'Precisão Laranja',
   precisaoNoite: 'Precisão Noite',
-  oficina: 'Oficina Clara',
-  ametista: 'Meia-noite',
-  esmeralda: 'Esmeralda',
-  cobre: 'Cobre',
-  citrino: 'Citrino',
-  quartzo: 'Quartzo',
-  azulejo: 'Azulejo',
+};
+
+/**
+ * Temas retirados → um dos dois actuais (mantém claro/escuro). Usado para
+ * converter a escolha guardada nos telefones que já têm a app instalada.
+ */
+const TEMAS_ANTIGOS: Record<string, NomeTema> = {
+  oficina: 'precisao',
+  quartzo: 'precisao',
+  azulejo: 'precisao',
+  ametista: 'precisaoNoite',
+  esmeralda: 'precisaoNoite',
+  cobre: 'precisaoNoite',
+  citrino: 'precisaoNoite',
+  conceito: 'precisaoNoite', // renome anterior do ametista
+};
+
+/** Devolve o tema actual correspondente (inclui os retirados), ou null. */
+export const normalizarTema = (
+  id: string | null | undefined
+): NomeTema | null => {
+  if (!id) return null;
+  if (id in temas) return id as NomeTema;
+  return TEMAS_ANTIGOS[id] ?? null;
 };
 
 export const obterPaleta = (nome: NomeTema | undefined): Paleta =>

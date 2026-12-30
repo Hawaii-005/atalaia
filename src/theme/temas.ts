@@ -108,13 +108,6 @@ const DESCRICOES: Record<TemaId, string> = {
     'Superfícies claras e ilhas escuras de telemetria, laranja técnico. O predefinido.',
   precisaoNoite:
     'A Precisão Laranja à noite: superfícies escuras, ilhas iguais.',
-  oficina: 'Porcelana quente, teal e laranja.',
-  ametista: 'Azul-noite com roxo. Escuro, para a noite.',
-  esmeralda: 'Verde profundo, para quem prefere calma.',
-  cobre: 'Laranja quente sobre castanho-escuro.',
-  citrino: 'Verde-lima com laranja nos avisos.',
-  quartzo: 'Claro, em porcelana, com o roxo do conceito.',
-  azulejo: 'Claro e azul, sem roxo.',
 };
 
 const construir = (id: TemaId): Tema => {
@@ -133,22 +126,10 @@ const construir = (id: TemaId): Tema => {
 export const TEMAS: Record<TemaId, Tema> = {
   precisao: construir('precisao'),
   precisaoNoite: construir('precisaoNoite'),
-  oficina: construir('oficina'),
-  ametista: construir('ametista'),
-  esmeralda: construir('esmeralda'),
-  cobre: construir('cobre'),
-  citrino: construir('citrino'),
-  quartzo: construir('quartzo'),
-  azulejo: construir('azulejo'),
 };
 
-/** Só os temas visíveis no selector de definições (v1). */
-export const ORDEM_TEMAS: TemaId[] = [
-  'precisao',
-  'precisaoNoite',
-  'cobre',
-  'citrino',
-];
+/** Os dois temas do selector: claro (predefinido) e escuro. */
+export const ORDEM_TEMAS: TemaId[] = ['precisao', 'precisaoNoite'];
 export const TEMA_PREDEFINIDO: TemaId = temaPredefinido;
 
 /** "18 16 34" → "#121022" (para sítios que não aceitam variáveis) */

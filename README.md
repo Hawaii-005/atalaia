@@ -20,25 +20,21 @@ Este projecto começou como fork do [CC-Tool](https://github.com/WalkerFrederick
 
 ## Capturas
 
-| Início | Ficheiros (lista) |
-|---|---|
-| ![Início](docs/img/inicio.png) | ![Ficheiros em lista](docs/img/ficheiros-lista.png) |
+|| Início | Ficheiros (lista) |
+||---|---|
+|| ![Início](docs/img/inicio.png) | ![Ficheiros em lista](docs/img/ficheiros-lista.png) |
 
-| Ficheiros (grelha) | Detalhe do ficheiro |
-|---|---|
-| ![Ficheiros em grelha](docs/img/ficheiros.png) | ![Detalhe](docs/img/detalhe.png) |
+|| Ficheiros (grelha) | Detalhe do ficheiro |
+||---|---|
+|| ![Ficheiros em grelha](docs/img/ficheiros.png) | ![Detalhe](docs/img/detalhe.png) |
 
-| Câmara | Controlos |
-|---|---|
-| ![Câmara](docs/img/camara.png) | ![Controlos](docs/img/movimento.png) |
+|| Câmara | Controlos |
+||---|---|
+|| ![Câmara](docs/img/camara.png) | ![Controlos](docs/img/movimento.png) |
 
-| Temas | Histórico |
-|---|---|
-| ![Definições](docs/img/definicoes.png) | ![Histórico](docs/img/historico.png) |
-
-| Saturn 3 Ultra (resina) | Fila de impressão |
-|---|---|
-| ![Saturno](docs/img/resina.png) | ![Fila](docs/img/fila.png) |
+| Saturn 3 Ultra (resina) |
+|---|
+| ![Saturno](docs/img/resina.png) |
 
 ---
 
@@ -49,11 +45,12 @@ Este projecto começou como fork do [CC-Tool](https://github.com/WalkerFrederick
 - Endereço alternativo opcional por impressora — usado quando o principal não responde (ex.: Tailscale, fora de casa).
 - Reconexão com espera progressiva, sem duplicar ligações, e limpeza de timers ao sair.
 - Todos os pedidos de impressão esperam pelo `Ack`; uma recusa é mostrada em português, não engolida.
+- Comparação de IP sem porta nas descobertas COSMOS; match por `mainboardId` e por nome de anfitrião.
 
 **Estado**
 - Mapa de estados do firmware: parada, preparação, aquecimento, nivelamento, impressão, pausa, a parar, terminada.
 - Pausa detectada por ticks parados, não só pelo código de estado (o firmware usa `20` para pausa *e* para nivelamento).
-- Faixa de “último estado conhecido às HH:MM” quando a ligação cai — em vez de números que parecem vivos.
+- Faixa de "último estado conhecido às HH:MM" quando a ligação cai — em vez de números que parecem vivos.
 - Temperaturas do bico, mesa e câmara; camada actual; progresso; tempo restante.
 
 **Impressão**
@@ -61,15 +58,15 @@ Este projecto começou como fork do [CC-Tool](https://github.com/WalkerFrederick
 - Listar, pré-visualizar e imprimir ficheiros da máquina; ecrã de detalhe com miniatura, cores, camadas e custo.
 - Ficheiros com procura por nome, vista em lista ou grelha, tamanho de miniatura (P/M/G) e ordem por data, nome, tamanho ou duração — a escolha fica guardada.
 - Histórico com procura, ordem por data, duração ou nome, agrupado por Hoje / Ontem / data, e a duração lida do nome do ficheiro.
-- Fila de trabalhos com arranque automático **opcional**; o trabalho só sai da fila depois de a máquina aceitar o comando, e há uma pausa de 2 minutos para o mesmo fim não arrancar dois itens.
+- Fila de trabalhos com arranque automático **opcional**; o trabalho só sai da fila depois de a máquina aceitar o comando, e há uma pausa de 2 minutos para o mesmo fio não arrancar dois itens.
 - Pausar, retomar, parar; luz da câmara; ventoinhas por percentagem; presets PLA / ABS / silencioso.
 - Reimprimir a partir do histórico, verificando primeiro se o ficheiro ainda está na máquina.
 
 **Resina (Saturn 3 Ultra)**
 - SDCP por TCP (porta 3000): estado, camada, tempo restante e o trabalho em curso.
-- Pausar, retomar e parar — só depois do `Ack` da máquina; a prova é o `PrintInfo.Status` a 14 com a camada congelada.
+- Pausar, retomar e parar — só depois do `Ack` da máquina.
 - Enviar `.ctb`, imprimir e desligar a máquina.
-- Uma ligação de cada vez: com a app aberta noutro aparelho, o SDCP recusa o segundo cliente e o ecrã diz exactamente isso. Nada de câmara, time-lapse ou filamentos onde a máquina não os tem.
+- Uma ligação de cada vez: com a app aberta noutro aparelho, o SDCP recusa o segundo cliente. Nada de câmara, time-lapse ou filamentos onde a máquina não os tem.
 
 **Vigia**
 - Avisos com botões: **Pausar**, **Parar** e **Ver câmara**, mesmo com a app em segundo plano.
@@ -81,7 +78,7 @@ Este projecto começou como fork do [CC-Tool](https://github.com/WalkerFrederick
 - Modo de poupança de dados: fotografia a cada 2 s em vez de ~1 MB/s de MJPEG.
 
 **Organização**
-- Seis temas (Meia-noite, Esmeralda, Cobre, Citrino, Quartzo e Azulejo — dois claros) só com tokens: cor, tipografia, raio e densidade.
+- Dois temas (**Precisão Laranja** e **Precisão Noite**) construídos a partir de tokens: cor, tipografia, raio e densidade. Tememas antigos convertem-se automaticamente.
 - Interface em português e inglês, com queda para português quando falta uma chave.
 - Histórico local com resultado, duração, gramas e custo; estatísticas agregadas.
 - Preço por quilo configurável; custo por peça calculado a partir das gramas.
@@ -103,10 +100,9 @@ O fork não é uma camada de pintura sobre o original: herdou o protocolo e a es
 - **Fila de impressão** persistida, com arranque automático opcional e aviso em caso de falha.
 - **Erros do protocolo traduzidos**: cada `Ack` tem uma explicação e uma sugestão.
 - **Rede mais barata**: descoberta por um único datagrama, single-flight, e cura de IP limitada (app à frente, nunca a imprimir).
-- **Consumo estimado**: quando o fatiador não declara `filament used [g]`, o E do G-code é somado e convertido em gramas pela densidade do material.
 - **Temas como tokens**, não como ecrãs paralelos.
 - **Testes** das funções puras que já causaram bugs (estados, pausa, Ack, consumo).
-- **Serviço em primeiro plano** e ponte nativa em Kotlin.
+- **Serviço em primeiro lugar** e ponte nativa em Kotlin.
 - **Cópia de segurança** e **modo remoto**.
 - **Logs só em desenvolvimento** e sem `console.log` em release.
 
@@ -114,14 +110,14 @@ O fork não é uma camada de pintura sobre o original: herdou o protocolo e a es
 
 ## Protocolo (resumo)
 
-| Comando | Para quê |
-|---|---|
-| `128` | Imprimir um ficheiro (`Filename` exactamente como o `258` devolve) |
-| `129` / `131` / `130` | Pausar / retomar / parar |
-| `258` | Listar ficheiros |
-| `257` | Renomear (o firmware aceita e não faz nada — a app resolve no cliente) |
-| `320` / `321` | Histórico: lista de ids e detalhe |
-| `403` | Ventoinhas (`TargetFanSpeed`) e luz (`LightStatus.SecondLight`) |
+|| Comando | Para quê |
+||---|---|
+|| `128` | Imprimir um ficheiro (`Filename` exactamente como o `258` devolve) |
+|| `129` / `131` / `130` | Pausar / retomar / parar |
+|| `258` | Listar ficheiros |
+|| `257` | Renomear (o firmware aceita e não faz nada — a app resolve no cliente) |
+|| `320` / `321` | Histórico: lista de ids e detalhe |
+|| `403` | Ventoinhas (`TargetFanSpeed`) e luz (`LightStatus.SecondLight`) |
 
 Códigos de estado observados no firmware 1.4.49: `0` parada · `1/16/20` preparação, aquecimento, nivelamento (**20 também em pausa**) · `13` arranque de camada · `5` transição · `6` a imprimir · `7` a parar · `8` parada · `9` terminada.
 
@@ -152,9 +148,6 @@ Testes:
 ```bash
 npm test
 ```
-
-Cobrem os comandos SDCP, os estados da impressora, o parsing do G-code, o
-registo da câmara e os slots do CANVAS — 112 testes em `tests/`.
 
 ---
 
@@ -210,25 +203,21 @@ This project started as a fork of [CC-Tool](https://github.com/WalkerFrederick/C
 
 Same images as above — the interface is localised, so the Portuguese shots show exactly what the app looks like in Portuguese.
 
-| Home | Files (list) |
-|---|---|
-| ![Home](docs/img/inicio.png) | ![Files in a list](docs/img/ficheiros-lista.png) |
+|| Home | Files (list) |
+||---|---|
+|| ![Home](docs/img/inicio.png) | ![Files in a list](docs/img/ficheiros-lista.png) |
 
-| Files (grid) | File detail |
-|---|---|
-| ![Files in a grid](docs/img/ficheiros.png) | ![Detail](docs/img/detalhe.png) |
+|| Files (grid) | File detail |
+||---|---|
+|| ![Files in a grid](docs/img/ficheiros.png) | ![Detail](docs/img/detalhe.png) |
 
-| Camera | Controls |
-|---|---|
-| ![Camera](docs/img/camara.png) | ![Controls](docs/img/movimento.png) |
+|| Camera | Controls |
+||---|---|
+|| ![Camera](docs/img/camara.png) | ![Controls](docs/img/movimento.png) |
 
-| Themes | History |
-|---|---|
-| ![Settings](docs/img/definicoes.png) | ![History](docs/img/historico.png) |
-
-| Saturn 3 Ultra (resin) | Print queue |
-|---|---|
-| ![Saturn](docs/img/resina.png) | ![Queue](docs/img/fila.png) |
+| Saturn 3 Ultra (resin) |
+|---|
+| ![Saturn](docs/img/resina.png) |
 
 ## What it does
 
@@ -237,11 +226,12 @@ Same images as above — the interface is localised, so the Portuguese shots sho
 - Optional alternate address per printer, used when the main one does not answer (e.g. Tailscale, away from home).
 - Reconnection with backoff, no duplicate sockets, and timers cleaned up on exit.
 - Every print request waits for the `Ack`; a refusal is shown in plain language instead of being swallowed.
+- IP comparison without port on COSMOS discoveries; match by `mainboardId` and by hostname.
 
 **State**
 - Firmware state map: idle, preparing, heating, levelling, printing, paused, stopping, finished.
 - Pause detected from stalled ticks, not just the status code (the firmware uses `20` for both pause *and* levelling).
-- “Last known state at HH:MM” banner when the link drops — instead of numbers that look live.
+- "Last known state at HH:MM" banner when the link drops — instead of numbers that look live.
 - Nozzle, bed and chamber temperatures; current layer; progress; time left.
 
 **Printing**
@@ -261,7 +251,7 @@ Same images as above — the interface is localised, so the Portuguese shots sho
 - Data-saving mode: one photo every 2 seconds instead of ~1 MB/s of MJPEG.
 
 **Organisation**
-- Six themes (Midnight, Esmeralda, Cobre, Citrino, Quartzo, Azulejo — two of them light) built only from tokens: colour, typography, radius and density.
+- Two themes (**Precisão Laranja** / Precision Orange and **Precisão Noite** / Precision Night) built only from tokens: colour, typography, radius and density. Old themes convert automatically.
 - Portuguese and English, falling back to Portuguese when a key is missing.
 - Local history with outcome, duration, grams and cost; aggregate statistics.
 - Configurable price per kilogram; per-part cost computed from grams.
@@ -278,7 +268,6 @@ This fork is not a coat of paint over the original: it inherited the protocol an
 - **Print queue** persisted, with optional auto-start and a warning when a job fails to start.
 - **Protocol errors translated**: every `Ack` has an explanation and a suggestion.
 - **Cheaper networking**: single-datagram discovery, single-flight, and IP healing limited to the foreground and never while printing.
-- **Estimated consumption**: when the slicer does not declare `filament used [g]`, the G-code E values are summed and converted to grams using the material density.
 - **Themes as tokens**, not parallel screens.
 - **Tests** for the pure functions that have already caused bugs (states, pause, Ack, consumption).
 - **Foreground service** and a small Kotlin bridge.
@@ -287,14 +276,14 @@ This fork is not a coat of paint over the original: it inherited the protocol an
 
 ## Protocol (summary)
 
-| Command | Purpose |
-|---|---|
-| `128` | Start a file (`Filename` exactly as returned by `258`) |
-| `129` / `131` / `130` | Pause / resume / stop |
-| `258` | List files |
-| `257` | Rename (the firmware accepts it and does nothing — the app works around it on the client) |
-| `320` / `321` | History: id list and detail |
-| `403` | Fans (`TargetFanSpeed`) and light (`LightStatus.SecondLight`) |
+|| Command | Purpose |
+||---|---|
+|| `128` | Start a file (`Filename` exactly as returned by `258`) |
+|| `129` / `131` / `130` | Pause / resume / stop |
+|| `258` | List files |
+|| `257` | Rename (the firmware accepts it and does nothing — the app works around it on the client) |
+|| `320` / `321` | History: id list and detail |
+|| `403` | Fans (`TargetFanSpeed`) and light (`LightStatus.SecondLight`) |
 
 Status codes observed on firmware 1.4.49: `0` idle · `1/16/20` preparing, heating, levelling (**20 also means paused**) · `13` layer change · `5` transition · `6` printing · `7` stopping · `8` stopped · `9` finished.
 
