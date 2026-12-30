@@ -630,6 +630,7 @@ export default {
 
   // ——— Add/edit printer
   'addPrinter.title': 'Adicionar impressora',
+  'addPrinter.titleEditar': 'Editar impressora',
   'addPrinter.configManual': 'Configuração manual',
   'addPrinter.seccaoImpressora': 'IMPRESSORA',
   'addPrinter.nome': 'Nome',

@@ -11,7 +11,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Header } from '../components/Header';
 import * as yup from 'yup';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import { usePrinterConnections } from '../contexts/PrinterConnectionsContext';
 import { checkLocalNetworkPermission } from '../utils/LocalNetworkUtils';
@@ -50,13 +50,30 @@ export const AddEditPrinterScreen = () => {
   useIdioma();
   const { tema } = useTheme();
   const navigation = useNavigation<any>();
-  const { addPrinter } = usePrinterConnections();
-  const [formData, setFormData] = useState<FormData>({
-    printerName: '',
-    ipAddress: '',
-    alternateIp: '',
-    firmware: 'auto',
-  });
+  const route = useRoute<any>();
+  const { addPrinter, printers } = usePrinterConnections();
+  // Editar: quem navega com printerId (Ajustes → Impressoras, Painel) vem
+  // editar uma impressora existente; sem ele é uma impressora nova.
+  const printerId: string | undefined = route?.params?.printerId;
+  const printer = printerId
+    ? printers.find(p => p.id === printerId)
+    : undefined;
+  const editando = !!printer;
+  const [formData, setFormData] = useState<FormData>(() =>
+    printer
+      ? {
+          printerName: printer.printerName,
+          ipAddress: printer.ipAddress,
+          alternateIp: printer.alternateIp ?? '',
+          firmware: printer.firmware === 'moonraker' ? 'moonraker' : 'sdcp',
+        }
+      : {
+          printerName: '',
+          ipAddress: '',
+          alternateIp: '',
+          firmware: 'auto',
+        }
+  );
   const [testResult, setTestResult] = useState<{
     status: 'success' | 'error';
     msg: string;
@@ -156,9 +173,14 @@ export const AddEditPrinterScreen = () => {
       addPrinter(
         formData.printerName.trim(),
         formData.ipAddress.trim(),
-        undefined,
+        printer?.mainboardId,
         formData.alternateIp.trim() || undefined,
-        { firmware: finalFlavor }
+        {
+          id: printer?.id,
+          kind: printer?.kind,
+          firmware: finalFlavor,
+          sdcpId: printer?.sdcpId,
+        }
       );
       navigation.goBack();
     } catch (validationErrors: any) {
@@ -195,7 +217,7 @@ export const AddEditPrinterScreen = () => {
   return (
     <SafeAreaView edges={['top']} className="flex-1 bg-canvas">
       <Header
-        title={t('addPrinter.title')}
+        title={editando ? t('addPrinter.titleEditar') : t('addPrinter.title')}
         subtitle={t('addPrinter.configManual')}
         onBack={() => navigation.goBack()}
       />

@@ -624,6 +624,7 @@ const en = {
   'discovery.adicionadaMsg': '{nome} ({ip}) was added.',
 
   // ——— Add/edit printer
+  'addPrinter.titleEditar': 'Edit printer',
   'addPrinter.title': 'Add printer',
   'addPrinter.configManual': 'Manual setup',
   'addPrinter.seccaoImpressora': 'PRINTER',

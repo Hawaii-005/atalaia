@@ -12,7 +12,7 @@
         }
       ]
     ],
-    "version": "2.5.9",
+    "version": "2.5.10",
     "web": {
       "favicon": "./assets/favicon.png"
     },
@@ -50,7 +50,7 @@
         "backgroundColor": "#141226"
       },
       "package": "io.github.hawaii005.atalaia",
-      "versionCode": 239
+      "versionCode": 240
     },
     "developmentClient": {
       "silenceDeploymentWarnings": true

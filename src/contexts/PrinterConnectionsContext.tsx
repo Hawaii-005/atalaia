@@ -1167,6 +1167,10 @@ export const PrinterConnectionsProvider = ({
         kind: extras?.kind ?? jaExiste.kind ?? 'fdm',
         firmware: extras?.firmware ?? jaExiste.firmware ?? 'sdcp',
         sdcpId: extras?.sdcpId ?? jaExiste.sdcpId,
+        // O endereço que estava a funcionar era o antigo: não pode sobreviver
+        // à mudança (igual a updatePrinterIp).
+        activeIp: undefined,
+        videoUrl: undefined,
       };
       setPrinters(prevPrinters => {
         const updated = prevPrinters.map(p =>
