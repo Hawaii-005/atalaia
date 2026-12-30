@@ -32,13 +32,9 @@ Este projecto começou como fork do [CC-Tool](https://github.com/WalkerFrederick
 ||---|---|
 || ![Câmara](docs/img/camara.png) | ![Controlos](docs/img/movimento.png) |
 
-|| Temas | Histórico |
-||---|---|
-|| ![Definições](docs/img/definicoes.png) | ![Histórico](docs/img/historico.png) |
-
-|| Saturn 3 Ultra (resina) | Fila de impressão |
-||---|---|
-|| ![Saturno](docs/img/resina.png) | ![Fila](docs/img/fila.png) |
+| Saturn 3 Ultra (resina) |
+|---|
+| ![Saturno](docs/img/resina.png) |
 
 ---
 
@@ -219,13 +215,9 @@ Same images as above — the interface is localised, so the Portuguese shots sho
 ||---|---|
 || ![Camera](docs/img/camara.png) | ![Controls](docs/img/movimento.png) |
 
-|| Themes | History |
-||---|---|
-|| ![Settings](docs/img/definicoes.png) | ![History](docs/img/historico.png) |
-
-|| Saturn 3 Ultra (resin) | Print queue |
-||---|---|
-|| ![Saturn](docs/img/resina.png) | ![Queue](docs/img/fila.png) |
+| Saturn 3 Ultra (resin) |
+|---|
+| ![Saturn](docs/img/resina.png) |
 
 ## What it does
 
